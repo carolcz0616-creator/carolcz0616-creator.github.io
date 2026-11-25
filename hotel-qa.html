@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Hotel QA Copilot：以自建虛構酒店標準展示本地 RAG 回答、可核對的 PDF 頁碼引用和資料不足時的拒答。三個預錄示例。" />
+    <meta name="theme-color" content="#123d2e" />
+    <title>Hotel QA Copilot | Carol Portfolio</title>
+    <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./hotel-qa.css" />
+    <script src="./hotel-qa.js" defer></script>
+  </head>
+  <body class="qa-page">
+    <a class="skip-link" href="#demo">跳至互動展示</a>
+    <div class="page-shell">
+      <header class="site-header" aria-label="主要導覽">
+        <a class="wordmark" href="./index.html" aria-label="Carol 作品集首頁">CAROL<span>.</span></a>
+        <nav><a href="./index.html#work">所有作品</a><a href="#approach">專案方法</a><a href="#demo">體驗展示</a></nav>
+      </header>
+      <main>
+        <section class="qa-hero" aria-labelledby="qa-title">
+          <div>
+            <p class="eyebrow">Applied AI / Hospitality operations</p>
+            <h1 id="qa-title">Hotel QA<br /><em>Copilot.</em></h1>
+            <p class="qa-intro">讓酒店標準查詢，<br class="wide-break" />從一句回答回到一頁證據。</p>
+            <p class="qa-lede">以本地模型檢索酒店標準，為回答保留可核對的原文與頁碼；資料未載明時，清楚說明無法回答。</p>
+            <a class="button button-primary" href="#demo">探索三個示例</a>
+          </div>
+          <aside class="qa-hero-note" aria-label="展示範圍">
+            <div class="qa-seal" aria-hidden="true">H<span>QA</span></div>
+            <p class="eyebrow">Evidence before a verdict</p>
+            <p class="qa-note-title">回答只是起點。<br />證據才是核對的入口。</p>
+            <p>為酒店營運與品質管理設計的 RAG 原型。這裡展示三次真實的本地模型錄製結果，所有來源均為自建的虛構標準。</p>
+            <div class="qa-note-tags"><span>本地模型預錄</span><span>自建合成資料</span><span>人工審核保留</span></div>
+          </aside>
+        </section>
+
+        <section id="demo" class="qa-demo-section" aria-labelledby="demo-title">
+          <div class="qa-section-heading"><div><p class="eyebrow">Interactive walkthrough</p><h2 id="demo-title">選一個問題，核對它的依據。</h2></div><p>切換示例，再點選頁碼引用。</p></div>
+          <p class="qa-mode-note"><strong>預錄展示</strong> 此頁重播本機 Qwen3.5-4B 的已保存結果，不即時呼叫模型，也不接受自由提問。Harbor Hotel 為虛構酒店，標準不代表任何真實酒店或評級機構。</p>
+          <div id="load-status" role="status">正在載入三個預錄示例…</div>
+          <div id="demo-workspace" class="qa-workspace" hidden>
+            <aside class="qa-scenarios" aria-label="選擇示例">
+              <p class="qa-label">選擇情境</p>
+              <div id="scenario-list" class="qa-scenario-list"></div>
+              <p class="qa-small qa-scenario-note">同一份 3 頁自建標準。<br />兩則有據回答，一則缺證拒答。</p>
+            </aside>
+            <section class="qa-answer-panel" aria-labelledby="question-title">
+              <p class="qa-label">你的問題</p>
+              <h3 id="question-title"></h3>
+              <div class="qa-answer-heading"><span class="qa-label">本地模型回答 · 預錄</span><span id="answer-status" class="qa-status"></span></div>
+              <div id="answer-content" aria-live="polite" aria-atomic="true"></div>
+              <div id="answer-citations" class="qa-citations"></div>
+              <p id="answer-review" class="qa-review-note"></p>
+              <details id="record-detail" class="qa-record"><summary>查看這次預錄的記錄</summary><dl id="record-meta"></dl><p class="qa-label">模型原始 JSON</p><pre id="raw-generation"></pre><p class="qa-small">耗時包含本機查詢翻譯、檢索與生成，僅為本次錄製觀察。檢索分數不是回答正確率。</p></details>
+            </section>
+            <section class="qa-evidence-panel" aria-labelledby="evidence-title">
+              <div class="qa-evidence-heading"><div><p class="qa-label">來源核對</p><h3 id="evidence-title">自建酒店標準</h3></div><a id="open-pdf" class="qa-pdf-link" href="./assets/hotel-qa/harbor-demo-standard-v1.pdf" target="_blank" rel="noreferrer">開啟 PDF</a></div>
+              <div id="page-navigation" class="qa-page-navigation" aria-label="選擇 PDF 物理頁"></div>
+              <p id="evidence-context" class="qa-small" aria-live="polite"></p>
+              <article class="qa-source-paper" aria-labelledby="source-title"><p class="qa-source-kicker">HARBOR HOTEL / DEMO STANDARD v1.0</p><h4 id="source-title"></h4><p id="source-code" class="qa-source-code"></p><p id="source-text" class="qa-source-text"></p><div class="qa-paper-footer"><span>原創虛構標準 · 僅供展示</span><span id="source-page"></span></div></article>
+              <p class="qa-small qa-page-note">此處為 PDF 逐頁擷取的正文；頁碼指 PDF 物理頁（從 1 開始）。標記範圍為該回答的原文引文。</p>
+            </section>
+          </div>
+          <noscript><p>請啟用 JavaScript 以切換示例。你仍可<a href="./assets/hotel-qa/harbor-demo-standard-v1.pdf">閱讀自建標準 PDF</a>或<a href="./assets/hotel-qa/recordings.json">查看完整預錄記錄</a>。</p></noscript>
+          <div class="qa-downloads"><span>親自核對</span><a href="./assets/hotel-qa/harbor-demo-standard-v1.pdf" download>下載自建標準 PDF</a><a href="./assets/hotel-qa/recordings.json" download>下載三次預錄記錄</a></div>
+        </section>
+
+        <section id="approach" class="qa-approach" aria-labelledby="approach-title">
+          <div><p class="eyebrow">From document to evidence</p><h2 id="approach-title">一條可回看的<br />回答路徑。</h2><p>針對「這條標準在哪裡？」的營運需求，把檢索、生成與證據核對串起來。</p></div>
+          <ol class="qa-process"><li><strong>保留來源</strong><p>自建 3 頁 PDF，每頁一條標準，保留文件指紋與物理頁碼。</p></li><li><strong>本地檢索</strong><p>中文問題由本地模型譯為英文，Nomic 生成向量，NumPy 以餘弦相似度選取候選內容。</p></li><li><strong>依據作答</strong><p>Qwen3.5-4B 只根據候選內容生成一條結論；資料不足時回傳拒答狀態。</p></li><li><strong>核對後再使用</strong><p>程式檢查原文引文與位置，頁面連回 PDF。回答是否被引文充分支持，仍需人工判斷。</p></li></ol>
+        </section>
+        <section class="qa-boundaries" aria-labelledby="limits-title"><div><p class="eyebrow">Scope & limits</p><h2 id="limits-title">把能力與邊界一起展示。</h2></div><div><p><strong>這個 MVP 做到的事</strong><br />以獨立的合成資料完成本地檢索與生成錄製；展示答案、原文引文、頁碼，以及未載明金額的拒答。原型與此公開展示由我獨立實作。</p><p><strong>尚未證明的事</strong><br />三個選定示例不構成準確率評估，也不能證明其他問題都會正確拒答。原文匹配檢查不等於語義正確性驗證；此頁不自動判定合規、根因或責任。</p><p class="qa-small">展示使用獨立的合成資料錄製流程。這不代表正式資料庫、企業權限、部署或正式品質評估已完成。</p></div></section>
+      </main>
+      <footer><p>Carol · Data & Operations Portfolio</p><a href="./index.html#work">返回作品集</a></footer>
+    </div>
+  </body>
+</html>

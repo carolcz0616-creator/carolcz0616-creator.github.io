@@ -5,6 +5,17 @@
 - 个人主页：<https://carolcz0616-creator.github.io/>
 - 数据项目：[Macau Integrated Resort Market BI](https://carolcz0616-creator.github.io/macau-ir-bi-portfolio/)
 - AIGC 项目：`hangzhou-aigc.html`（《请证明你是人》团队短片项目页）
+- 本地待确认：`hotel-qa.html`（Hotel QA Copilot，三例本地模型预录互动展示，尚未发布）。
+
+## Hotel QA Copilot 展示
+
+使用自建虚构 Harbor Hotel 的三页标准，不包含真实酒店标准、公司数据或私有索引。页面仅加载静态预录结果，不连接模型，不接收自由提问。两则有据回答、一则未载明补偿金额的拒答；点击引用可核对 PDF 物理页和摘录。
+
+- 预览：`http://localhost:8765/hotel-qa.html`
+- 公开素材（待确认）：`assets/hotel-qa/harbor-demo-standard-v1.pdf` 和 `recordings.json`。
+- 录制：`scripts/record-hotel-demo.py --app-root <本地应用目录>`。需要 reportlab、pypdf、numpy，以及已加载的本机模型别名 `hotel-qa-embedding` / `hotel-qa-qwen`。录制独立构建合成资料，不读取或改动应用的私有索引。重录会覆盖这份展示资料，确认前保留本地。
+- 记录保留模型描述、提示词、配置、英文检索问句、候选证据、原始生成与引用字符位置。引用摘录和页码已自动核对；语义由助手抽检，待用户确认。三个示例不是准确率评估。
+- 补偿拒答的中文说明来自界面对 `insufficient_evidence` 状态的映射；原始模型输出保存在记录中。
 
 ## 本地预览
 
