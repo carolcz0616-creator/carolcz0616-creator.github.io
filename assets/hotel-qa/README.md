@@ -9,7 +9,7 @@ The standalone recorder imports the local application's loopback client, query t
 
 The refusal has no claims or answer citation. Its Chinese explanatory sentence is interface copy mapped from the recorded refusal status. Retrieved candidate pages remain available for inspection and are explicitly distinguished from cited answers.
 
-Automated checks compare PDF hash, physical pages and character spans, and verify that displayed claim text matches the original generated claim. The assistant checked the two answers against the synthetic clauses and visually reviewed all three PDF pages. User review is pending. Exact excerpt matching does not validate semantic support for arbitrary future answers.
+Automated checks compare PDF hash, physical pages and character spans, and verify that displayed claim text matches the original generated claim. The assistant checked the two answers against the synthetic clauses and visually reviewed all three PDF pages. The user approved the portfolio preview and publication on 2026-11-25; this is not a formal domain accuracy evaluation. Exact excerpt matching does not validate semantic support for arbitrary future answers.
 
 ## Local checks
 
@@ -18,4 +18,4 @@ python scripts/verify-hotel-demo.py
 node --check hotel-qa.js
 ```
 
-Browser checks completed: three scenario switches, page browsing, citation-to-page navigation and highlight, refusal without stale citations, raw-record expansion, homepage entry, keyboard focus, desktop (1440px) and phone (390px) layouts without horizontal overflow; no browser error/warning logs observed. No GitHub push or deployment performed.
+Prepublication browser checks completed: three scenario switches, page browsing, citation-to-page navigation and highlight, refusal without stale citations, raw-record expansion, homepage entry, keyboard focus, desktop (1440px) and phone (390px) layouts without horizontal overflow; no browser error/warning logs observed. Publication was authorized by the user on 2026-11-25.
