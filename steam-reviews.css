@@ -1,0 +1,99 @@
+.steam-preview {
+  justify-content: space-between;
+  gap: 26px;
+  background: radial-gradient(ellipse at 90% 15%, #275964, transparent 66%), #102f3e;
+}
+.steam-preview .visual-topline { color: #c5e9e7; }
+.steam-preview-figure { display: grid; gap: 8px; margin-block: auto; }
+.steam-preview-figure strong {
+  font: 500 clamp(3.5rem, 6vw, 5rem)/1 Georgia, serif;
+  letter-spacing: -.05em;
+}
+.steam-preview-figure span { color: #d9f1f0; font-size: .95rem; }
+.steam-preview-figure small { text-align: center; color: #d9f1f0; }
+.steam-preview-figure img, .steam-chart img { display: block; width: 100%; height: auto; }
+.steam-preview-figure img { margin: 10px auto 0; max-width: 455px; }
+#steam { scroll-margin-top: 28px; }
+#steam .project-links { margin-top: 12px; }
+.steam-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, 1fr);
+  gap: clamp(36px, 6vw, 86px);
+  align-items: center;
+  padding: clamp(48px, 6vw, 82px) 0;
+}
+.steam-hero h1 { font-size: clamp(3.2rem, 5.6vw, 5rem); line-height: 1.02; text-wrap: balance; }
+.steam-intro { font-size: clamp(1.08rem, 1.45vw, 1.26rem); max-width: 46ch; }
+.steam-sample { color: var(--muted); font-size: .91rem; margin: 26px 0 0; }
+.steam-chart {
+  padding: clamp(20px, 2.6vw, 36px);
+  background: var(--card);
+  box-shadow: var(--shadow);
+  border-radius: 26px;
+  border: 1px solid var(--line);
+}
+.steam-chart fieldset { min-width: 0; border: none; padding: 0; margin: 0; }
+.steam-chart legend { padding: 0; font-weight: 750; font-size: .9rem; margin-bottom: 12px; }
+.steam-chart input { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); }
+.steam-switch {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  padding: 4px;
+  background: #efefe7;
+  border-radius: 24px;
+}
+.steam-switch label {
+  cursor: pointer;
+  font-size: .9rem;
+  font-weight: 700;
+  text-align: center;
+  line-height: 42px;
+  border-radius: 22px;
+}
+.steam-switch label:hover { background: #dde8df; }
+#length9:checked ~ .steam-switch [for="length9"],
+#length29:checked ~ .steam-switch [for="length29"],
+#length81:checked ~ .steam-switch [for="length81"] { background: var(--green-dark); color: #fff; }
+#length9:focus-visible ~ .steam-switch [for="length9"],
+#length29:focus-visible ~ .steam-switch [for="length29"],
+#length81:focus-visible ~ .steam-switch [for="length81"] { outline: 3px solid #c54b15; outline-offset: 2px; }
+.steam-output figure { display: none; margin: 0; }
+#length9:checked ~ .steam-output .words-9,
+#length29:checked ~ .steam-output .words-29,
+#length81:checked ~ .steam-output .words-81 { display: block; }
+.steam-output figcaption { display: flex; align-items: center; gap: 22px; margin: 20px 0; }
+.steam-output strong { font: 500 clamp(2.7rem, 4.4vw, 3.9rem)/1 Georgia,serif; letter-spacing: -.05em; color: var(--green); }
+.steam-output span { font-size: .8rem; color: var(--muted); }
+.steam-output b { color: var(--ink); font-size: .96rem; }
+.steam-axis, .steam-chart p { font-size: .83rem; font-weight: 650; margin: 0; }
+.steam-chart p { text-align: center; }
+.steam-chart p.steam-caption { font-weight: 400; font-size: .77rem; margin: 10px 0 0; color: var(--muted); }
+.steam-study .case-grid { gap: clamp(32px, 7vw, 96px); }
+.steam-study .case-grid h2 { font-size: clamp(2.4rem, 3.7vw, 3.4rem); text-wrap: balance; }
+.steam-study .case-copy { font-size: 1.1rem; color: #3d4943; }
+.steam-study .case-copy strong, .steam-credit strong { color: var(--ink); }
+.steam-study details { border-top: 1px solid var(--line); font-size: .97rem; padding: 14px 0; }
+.steam-study details:first-of-type { margin-top: 32px; }
+.steam-study details:last-child { border-bottom: 1px solid var(--line); }
+.steam-study summary { color: var(--green); cursor: pointer; font-weight: 700; }
+.steam-study details[open] summary { margin-bottom: 18px; }
+.steam-credit { border-left: 3px solid var(--accent); padding-left: 22px; max-width: 84ch; color: var(--muted); margin: 0 0 72px; }
+.steam-credit p { margin: 5px 0 0; }
+@media (max-width: 850px) {
+  .steam-hero { grid-template-columns: 1fr; }
+  .steam-hero h1 { max-width: 18ch; }
+  .steam-study { max-width: 630px; margin: auto; }
+  .steam-study .case-grid { padding: 48px 0; }
+}
+@media (max-width: 580px) {
+  .steam-hero { padding: 40px 0; gap: 28px; }
+  .steam-hero h1 { font-size: clamp(2.54rem, 10.8vw, 3.4rem); margin-bottom: 20px; }
+  .steam-intro, .steam-study .case-copy { font-size: 1rem; }
+  .steam-sample { font-size: .84rem; margin-top: 12px; }
+  .steam-chart { padding: 18px 12px; border-radius: 18px; }
+  .steam-output figcaption { gap: 14px; }
+  .steam-output span, .steam-chart p.steam-caption { font-size: .73rem; }
+  .steam-switch label { font-size: .82rem; }
+  .steam-preview { padding: 22px 16px; }
+  .steam-preview-figure span { font-size: .82rem; }
+}

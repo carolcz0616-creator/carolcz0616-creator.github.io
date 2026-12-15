@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Playtime and helpful votes on Steam | Carol</title>
+    <meta name="description" content="Do experienced players get more helpful votes? Explore 79,243 negative Steam reviews and a practical test for product teams." />
+    <meta name="theme-color" content="#f4f0e8" />
+    <meta property="og:title" content="Playtime and helpful votes on Steam | Carol" />
+    <meta property="og:description" content="A product analytics case study across 44 games. Compare three review lengths and see what a vote-ranked list might miss." />
+    <meta property="og:url" content="https://carolcz0616-creator.github.io/steam-reviews.html" />
+    <meta property="og:type" content="article" />
+    <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./steam-reviews.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="site-header">
+        <a class="wordmark" href="./index.html" aria-label="Carol portfolio home">CAROL<span>.</span></a>
+        <nav aria-label="Primary navigation">
+          <a href="./index.html#steam">← All projects</a>
+          <a href="#method">Methods</a>
+          <a href="#pilot">Proposed test</a>
+        </nav>
+      </header>
+      <main class="steam-study">
+        <section class="steam-hero" aria-labelledby="question">
+          <div>
+            <p class="eyebrow">Steam reviews · Product analytics</p>
+            <h1 id="question">Do players with more hours get more helpful votes?</h1>
+            <p class="steam-intro">For a 29-word review, the model estimated <strong>45% more helpful votes</strong> at 212 hours of play than at 18 hours. I found no clear peak that would justify a playtime cutoff.</p>
+            <p class="steam-sample">79,243 negative reviews · 44 paid games · Jan–Jun 2026</p>
+          </div>
+          <div class="steam-chart">
+            <fieldset>
+              <legend>Compare review lengths</legend>
+              <input type="radio" name="words" id="length9" value="9" />
+              <input type="radio" name="words" id="length29" value="29" checked />
+              <input type="radio" name="words" id="length81" value="81" />
+              <div class="steam-switch">
+                <label for="length9">9 words</label>
+                <label for="length29">29 words</label>
+                <label for="length81">81 words</label>
+              </div>
+              <div class="steam-output" aria-live="polite" aria-atomic="true">
+                <figure class="words-9">
+                  <figcaption><strong>+49%</strong> <span>95% confidence interval<br /><b>+24% to +80%</b></span></figcaption>
+                  <div class="steam-axis">Expected helpful votes</div>
+                  <img src="./assets/steam/votes-9.svg" alt="At 9 words, the adjusted mean rises from 1.68 votes at 17.8 hours to 2.51 at 212.2 hours." width="462" height="272" />
+                </figure>
+                <figure class="words-29">
+                  <figcaption><strong>+45%</strong> <span>95% confidence interval<br /><b>+30% to +62%</b></span></figcaption>
+                  <div class="steam-axis">Expected helpful votes</div>
+                  <img src="./assets/steam/votes-29.svg" alt="At 29 words, the adjusted mean rises from 2.77 votes at 17.8 hours to 4.02 at 212.2 hours." width="462" height="272" />
+                </figure>
+                <figure class="words-81">
+                  <figcaption><strong>+41%</strong> <span>95% confidence interval<br /><b>+26% to +59%</b></span></figcaption>
+                  <div class="steam-axis">Expected helpful votes</div>
+                  <img src="./assets/steam/votes-81.svg" alt="At 81 words, the adjusted mean rises from 4.37 votes at 17.8 hours to 6.18 at 212.2 hours." width="462" height="272" />
+                </figure>
+              </div>
+            </fieldset>
+            <p>Hours played at posting · log scale</p>
+            <p class="steam-caption">Shading shows the 95% confidence band for the mean at each point.</p>
+          </div>
+        </section>
+
+        <section id="method" class="case-grid">
+          <div>
+            <p class="eyebrow">Analysis · R &amp; Python</p>
+            <h2>Does one game drive the result?</h2>
+          </div>
+          <div class="case-copy">
+            <p>One title accounted for almost a fifth of the reviews. I reran the model 44 times, leaving out a different game each time. For 29-word reviews, the estimated increase stayed between <strong>40% and 50%</strong>.</p>
+            <p>I also checked whether a longer review changes the pattern. The estimated increase was 49% for nine words and 41% for 81 words. The difference was too uncertain to justify separate rules for short and long reviews.</p>
+            <details>
+              <summary>How I modeled the votes</summary>
+              <p>I checked 79,768 unique records against the original study. Removing 35 positive reviews and 490 remaining free copies left 79,243 English reviews from Steam purchasers. The snapshot records votes through 15 October 2026.</p>
+              <p>More than a third received zero votes. A few received thousands. I reproduced our group’s negative binomial model in R, then used Python and Jupyter to check the data and visualize the results.</p>
+              <p>The model compares reviews within the same game and posting month, adjusting for review age, author review count, device, edits and refunds. A natural spline lets the playtime curve bend. I let that curve vary with review length.</p>
+              <p>I chose the lower and upper quartiles of playtime (17.8 and 212.2 hours) and three review lengths (9, 29 and 81 words). The curves average over the observed mix of non-refunded reviews. They cover the middle 90% of hours on a log(1 + hours) scale.</p>
+            </details>
+            <details>
+              <summary>How much confidence to put in the result</summary>
+              <p>At 29 words, the ratio of expected votes was 1.45 (95% interval 1.30–1.62). I clustered standard errors by game. Excluding both refund terms changed the ratio from 1.451 to 1.456.</p>
+              <p>The curve showed evidence of a bend (p = .023), but kept rising at the high end. Only 7 of 5,000 draws from the estimated coefficient distribution showed a single rise and fall.</p>
+              <p>The joint test for playtime and length interactions gave p = .576. Dividing the long-review ratio by the short-review ratio gave 0.946 (95% interval 0.770–1.162). The interval allows for a weaker or stronger association.</p>
+              <p>These estimates describe associations. We cannot see how often a review appeared on screen, and the same hours can mean different levels of experience across games.</p>
+            </details>
+          </div>
+        </section>
+
+        <section id="pilot" class="case-grid">
+          <div>
+            <p class="eyebrow">Product decision</p>
+            <h2>Which complaints might a team miss?</h2>
+          </div>
+          <div class="case-copy">
+            <p><strong>Just 281 reviews received 45.9% of all helpful votes.</strong> A team that reads only the most popular complaints could miss a crash in the first hour or a balance problem that appears after weeks of play.</p>
+            <p>Here’s the test I’d run for one game. Each week, compare the 30 most-voted complaints with 30 sampled by playtime. Draw ten each from the lower, middle and upper thirds, including reviews with no votes.</p>
+            <p>Hide votes and hours from two readers. Ask them to identify the problem, the affected feature and one concrete next check. <strong>Which set uncovers more distinct issues per hour of reading?</strong></p>
+          </div>
+        </section>
+        <aside class="steam-credit">
+          <strong>My contribution</strong>
+          <p>Our University of Macau MKTG7033 Group 39 project studied refunds and review length. For this individual extension, I used the shared data and model to investigate playtime, test how stable the findings were and design the comparison above. The proposed pilot has yet to run.</p>
+        </aside>
+      </main>
+      <footer>
+        <a class="back-link" href="./index.html#steam">← Back to selected work</a>
+        <p>Carol · Data &amp; Operations Portfolio</p>
+      </footer>
+    </div>
+  </body>
+</html>
