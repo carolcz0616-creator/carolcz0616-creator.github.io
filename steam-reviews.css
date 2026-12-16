@@ -31,7 +31,7 @@
 .scope { margin: 0; color: var(--muted); max-width: 92ch; font-size: 1.04rem; }
 .finding { padding: clamp(28px,3vw,42px) 0; border-top: 1px solid var(--line); }
 #playtime { padding-top: 26px; }
-.finding .eyebrow span { color: #a24015; margin-right: 9px; }
+.finding .eyebrow span:first-child { color: #a24015; margin-right: 9px; }
 .finding-copy p:last-of-type { margin-bottom: 0; color: var(--muted); }
 .finding figure { grid-area: 1/1; margin: 0; min-width: 0; }
 .open-figure { display: block; background: white; text-decoration: none; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; cursor: zoom-in; }
@@ -118,3 +118,42 @@ body:has(#viewer[open]) { overflow: hidden; }
   #viewer { width: 96vw; }
 }
 @media(prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+.study-links { display: flex; flex-wrap: wrap; gap: 5px 22px; margin-top: 12px; }
+.study-links a, #weekly summary { color: var(--green); font-size: .9rem; font-weight: 650; text-underline-offset: 4px; }
+#design {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr);
+  align-items: center;
+  gap: clamp(20px, 3vw, 46px);
+  padding: 30px 0;
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 12px;
+}
+html[lang=zh-Hans] #fields-title { font-size: clamp(1.55rem, 2.3vw, 2.1rem); text-wrap: balance; }
+#design figure { margin: 0; }
+#design figcaption, #week-count, #weekly details p { margin: 10px 0 0; color: var(--muted); font-size: .87rem; }
+#design p:last-child { margin-bottom: 0; }
+#weekly { border-top: 1px solid var(--line); padding: 38px 0; }
+#weekly h2 { font-size: clamp(2rem,4vw,3rem); max-width: none; margin-bottom: 18px; }
+#weekly > p { max-width: 84ch; }
+.weekly-grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 32px; align-items: center; margin: 24px 0 16px; }
+.weekly-grid label, .weekly-grid caption { font-weight: 650; font-size: .95rem; }
+.weekly-grid select { display: block; padding: 9px 14px; margin-top: 8px; width: 100%; color: var(--ink); background: var(--card); border: 1px solid var(--green); border-radius: 8px; font: inherit; }
+.weekly-grid table { width: 100%; text-align: right; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.weekly-grid caption { text-align: left; margin-bottom: 8px; }
+.weekly-grid thead { background: var(--green-dark); color: white; }
+.weekly-grid tbody { background: var(--card); }
+.weekly-grid th, .weekly-grid td { padding: 12px; border-bottom: 1px solid var(--line); }
+.weekly-grid th:first-child { text-align: left; }
+.weekly-grid tbody td:last-child { color: var(--green-dark); font-weight: 750; background: #e1e9df; }
+#weekly summary { cursor: pointer; }
+#week-insight { margin: 8px 0 0; }
+@media(max-width: 880px) {
+  #design, .weekly-grid { grid-template-columns: minmax(0,1fr); gap: 20px; }
+}
+@media(max-width: 520px) {
+  .weekly-grid th, .weekly-grid td { font-size: .86rem; padding: 10px 6px; }
+  .study-links a { font-size: .82rem; }
+  .study-links { gap: 5px 12px; }
+}

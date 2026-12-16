@@ -4,14 +4,34 @@
   const byId = (id) => document.getElementById(id);
   let data;
   let activeCase;
-  const scenarios = [
-    ['arrival', '提前抵達', '查詢處理要求'],
-    ['noise', '噪音投訴', '核對跟進時限'],
-    ['refusal', '未載明的補償', '資料不足時拒答'],
-  ];
+  const t = (en, zh) => document.documentElement.lang === 'zh-Hans' ? zh : en;
+  let activePage;
+  // Translations for the three saved recordings. Source quotes and JSON stay verbatim.
+  const examples = {
+    arrival: ['Early arrival', '提前抵达', 'Check the procedure', '查看办理流程',
+      'A guest arrives before the room is ready. What should the front desk do?',
+      'The front desk must offer luggage storage, record the guest’s contact number and contact them when the room is ready.'],
+    noise: ['Corridor noise', '走廊噪音', 'Check the deadline', '核对跟进时限',
+      'How soon must the team follow up on a corridor noise complaint?',
+      'The duty team must follow up within 15 minutes of the complaint.'],
+    refusal: ['Compensation', '赔偿金额', 'Missing evidence', '资料不足',
+      'How much compensation in MOP must the hotel pay for a corridor noise complaint?']
+  };
+  function localizeControls() {
+    byId('scenario-list').querySelectorAll('button').forEach(button => {
+      const [en, zh, hint, tip] = examples[button.dataset.case];
+      button.querySelector('strong').textContent = t(en, zh);
+      button.querySelector('span').textContent = t(hint, tip);
+    });
+    byId('page-navigation').querySelectorAll('button').forEach(button => {
+      const page = button.dataset.page;
+      button.textContent = t('Page ' + page, '第 ' + page + ' 页');
+    });
+  }
   const normalize = (text) => text.replace(/\s+/g, ' ').trim();
 
   function renderPage(number, focus = false) {
+    activePage = number;
     const source = data.sources.find((item) => item.pdf_page === number);
     const claim = activeCase.result.claims.find((item) => item.citation.pdf_page === number);
     byId('source-title').textContent = source.section;
@@ -32,10 +52,10 @@
       } else { paragraph.textContent = text; }
     } else { paragraph.textContent = text; }
     byId('evidence-context').textContent = claim
-      ? `這則回答引用第 ${number} 頁；黃色標記為模型選取的原文。`
+      ? t(`This answer cites page ${number}. The highlight shows the original quotation.`, `回答引用第 ${number} 页。黄色标记为模型引用的原文。`)
       : activeCase.id === 'refusal'
-        ? '此為檢索候選內容，供你核對資料邊界；拒答沒有答案引用。'
-        : '正在瀏覽其他來源頁；這一頁未被目前回答引用。';
+        ? t('This passage was retrieved for review. The refusal has no supporting citation.', '这是检索到的候选内容，拒答没有答案引用。')
+        : t('This page is available for comparison. The answer cites a different page.', '当前回答引用的是另一页。');
     byId('page-navigation').querySelectorAll('button').forEach((button) => {
       button.setAttribute('aria-pressed', String(Number(button.dataset.page) === number));
     });
@@ -59,40 +79,40 @@
     byId('scenario-list').querySelectorAll('button').forEach((button) => {
       button.setAttribute('aria-pressed', String(button.dataset.case === id));
     });
-    byId('question-title').textContent = activeCase.question;
+    byId('question-title').textContent = t(examples[id][4], activeCase.question);
     const answered = activeCase.result.status === 'answered';
-    byId('answer-status').textContent = answered ? '有據回答' : '資料不足 · 拒答';
+    byId('answer-status').textContent = answered ? t('Cited', '有据回答') : t('No evidence', '资料不足 · 拒答');
     byId('answer-status').classList.toggle('refusal', !answered);
     byId('answer-content').replaceChildren();
     const answer = document.createElement('p');
-    answer.textContent = answered ? activeCase.result.claims[0].text : '資料未載明，無法確認補償金額。';
+    answer.textContent = answered ? t(examples[id][5], activeCase.result.claims[0].text) : t('The standard does not specify a compensation amount.', '资料未载明，无法确认赔偿金额。');
     answer.classList.toggle('qa-refusal-title', !answered);
     byId('answer-content').append(answer);
     if (!answered) {
       const explanation = document.createElement('p');
       explanation.className = 'qa-small';
-      explanation.textContent = '模型回傳 answerable: false，沒有生成補償數字。上方拒答文字是介面對該狀態的說明；原始輸出可在下方記錄中查看。';
+      explanation.textContent = t('The model returned answerable: false. The message above explains that status. Open the run details for the raw output.', '模型返回 answerable: false，未生成赔偿数字。上方文字解释该状态，原始输出见运行记录。');
       byId('answer-content').append(explanation);
     }
     byId('answer-citations').replaceChildren();
     activeCase.result.claims.forEach((claim) => {
       const button = document.createElement('button');
       button.className = 'qa-citation';
-      button.textContent = `自建標準 · PDF 第 ${claim.citation.pdf_page} 頁`;
+      button.textContent = t(`Standard · PDF page ${claim.citation.pdf_page}`, `自建标准 · PDF 第 ${claim.citation.pdf_page} 页`);
       button.addEventListener('click', () => renderPage(claim.citation.pdf_page, true));
       byId('answer-citations').append(button);
     });
     byId('answer-review').textContent = answered
-      ? '原文匹配及頁碼已核對；答案是否充分受到引文支持，仍需人工審核。'
-      : '沒有證據支持具體金額時保留空缺，交由人工查詢獲授權政策。此例不代表所有問題均能正確拒答。';
+      ? t('Quote and page verified. A reviewer still needs to check whether the passage supports the answer.', '引文及页码已核对。答案是否得到原文充分支持，仍需人工审核。')
+      : t('Refer the request to a manager who can check the authorised policy.', '金额留空，请负责人查阅获授权的政策。');
     byId('record-detail').open = false;
     byId('record-meta').replaceChildren();
-    addMeta('生成模型', 'Qwen3.5-4B · Q4_K_M');
+    addMeta(t('Model', '生成模型'), 'Qwen3.5-4B · Q4_K_M');
     addMeta('Embedding', 'Nomic Embed Text v1.5 · Q4_K_M');
-    addMeta('錄製時間', new Intl.DateTimeFormat('zh-Hant', {timeZone: 'Asia/Shanghai', dateStyle: 'medium', timeStyle: 'short'}).format(new Date(data.recorded_at)) + '（北京時間）');
-    addMeta('本次總耗時', `${activeCase.seconds.toFixed(2)} 秒`);
-    addMeta('英文檢索問句', activeCase.retrieval_query);
-    addMeta('程式狀態', activeCase.result.status);
+    addMeta(t('Recorded', '录制时间'), new Intl.DateTimeFormat(t('en-GB', 'zh-CN'), {timeZone: 'Asia/Shanghai', dateStyle: 'medium', timeStyle: 'short'}).format(new Date(data.recorded_at)) + t(' (Beijing time)', '（北京时间）'));
+    addMeta(t('Elapsed', '本次耗时'), activeCase.seconds.toFixed(2) + t(' sec', ' 秒'));
+    addMeta(t('Search query', '英文检索问句'), activeCase.retrieval_query);
+    addMeta(t('Status', '运行状态'), activeCase.result.status);
     byId('raw-generation').textContent = JSON.stringify(JSON.parse(activeCase.raw_generation), null, 2);
     renderPage(activeCase.result.claims[0]?.citation.pdf_page ?? activeCase.evidence[0]?.pdf_page ?? 3);
   }
@@ -111,32 +131,38 @@
           if (!source || source.pdf_page !== claim.citation.pdf_page || !normalize(source.text).includes(normalize(claim.citation.quote))) throw new Error('Invalid citation');
         }
       }
-      scenarios.forEach(([id, title, hint]) => {
+      Object.keys(examples).forEach(id => {
         const button = document.createElement('button');
         button.className = 'qa-scenario';
         button.dataset.case = id;
         button.setAttribute('aria-pressed', 'false');
         const heading = document.createElement('strong');
         const caption = document.createElement('span');
-        heading.textContent = title;
-        caption.textContent = hint;
         button.append(heading, caption);
         button.addEventListener('click', () => renderCase(id));
         byId('scenario-list').append(button);
       });
       data.sources.forEach((source) => {
         const button = document.createElement('button');
-        button.textContent = `第 ${source.pdf_page} 頁`;
         button.dataset.page = source.pdf_page;
         button.setAttribute('aria-pressed', 'false');
         button.addEventListener('click', () => renderPage(source.pdf_page));
         byId('page-navigation').append(button);
       });
+      localizeControls();
       renderCase('arrival');
+      document.addEventListener('portfolio-language', () => {
+        const open = byId('record-detail').open;
+        const page = activePage;
+        localizeControls();
+        renderCase(activeCase.id);
+        renderPage(page);
+        byId('record-detail').open = open;
+      });
       byId('load-status').hidden = true;
       byId('demo-workspace').hidden = false;
     } catch (error) {
-      byId('load-status').textContent = '預錄資料未能載入。請重新整理頁面，或使用下方連結下載標準及記錄。';
+      byId('load-status').textContent = t('Could not load the recordings. Reload or download the files below.', '预录资料未能加载。请刷新或从下方下载标准及记录。');
     }
   }
   init();

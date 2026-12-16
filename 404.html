@@ -3,18 +3,19 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Page not found | Carol</title>
+    <title data-zh="找不到页面｜Carol">Page not found | Carol</title>
     <link rel="stylesheet" href="/styles.css" />
+    <script defer src="/language.js"></script>
   </head>
   <body>
     <main class="page-shell hero">
       <div class="hero-copy">
+        <div class="languages" role="group" aria-label="Language / 语言" hidden><button type="button" lang="en" data-lang="en" aria-pressed="true">EN</button><button type="button" lang="zh-Hans" data-lang="zh" aria-pressed="false">中文</button></div>
         <p class="eyebrow">404</p>
-        <h1>That page is not here yet.</h1>
-        <p class="hero-intro">The portfolio is growing. Return to the homepage to see the work currently available.</p>
-        <a class="button button-primary" href="/">Return home</a>
+        <h1 data-zh="找不到这个页面">That page is not here yet.</h1>
+        <p class="hero-intro" data-zh="回到首页查看目前的作品。">The portfolio is growing. Return to the homepage to see the work currently available.</p>
+        <a class="button button-primary" href="/" data-zh="返回首页">Return home</a>
       </div>
     </main>
   </body>
 </html>
-

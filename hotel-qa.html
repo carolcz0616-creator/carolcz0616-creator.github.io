@@ -1,79 +1,81 @@
 <!doctype html>
-<html lang="zh-Hant">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Hotel QA Copilot：以自建虛構酒店標準展示本地 RAG 回答、可核對的 PDF 頁碼引用和資料不足時的拒答。三個預錄示例。" />
+    <meta name="description" content="Three recorded examples of a local hotel standards assistant with page citations and a missing-evidence case." data-zh-content="酒店标准问答助手通过本地模型检索自建酒店标准。三个预录案例展示回答、PDF 页码引用及资料不足时的拒答。" />
     <meta name="theme-color" content="#123d2e" />
-    <title>Hotel QA Copilot | Carol Portfolio</title>
+    <title data-zh="酒店标准问答助手｜Carol 作品集">Hotel QA Copilot | Carol Portfolio</title>
     <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="./styles.css" />
+    <script defer src="./language.js"></script>
     <link rel="stylesheet" href="./hotel-qa.css" />
     <script src="./hotel-qa.js" defer></script>
   </head>
   <body class="qa-page">
-    <a class="skip-link" href="#demo">跳至互動展示</a>
+    <a class="skip-link" href="#demo" data-zh="跳至互动演示">Skip to demo</a>
     <div class="page-shell">
-      <header class="site-header" aria-label="主要導覽">
-        <a class="wordmark" href="./index.html" aria-label="Carol 作品集首頁">CAROL<span>.</span></a>
-        <nav><a href="./index.html#work">所有作品</a><a href="#approach">專案方法</a><a href="#demo">體驗展示</a></nav>
+      <header class="site-header" aria-label="Main navigation" data-zh-aria-label="主导航">
+        <a class="wordmark" href="./index.html" aria-label="Carol portfolio home" data-zh-aria-label="Carol 作品集首页">CAROL<span>.</span></a>
+        <nav><a href="./index.html#work" data-zh="所有作品">Projects</a><a href="#approach" data-zh="项目方法">Approach</a><a href="#demo" data-zh="互动演示">Demo</a></nav>
+        <div class="languages" role="group" aria-label="Language / 语言" hidden><button type="button" lang="en" data-lang="en" aria-pressed="true">EN</button><button type="button" lang="zh-Hans" data-lang="zh" aria-pressed="false">中文</button></div>
       </header>
       <main>
         <section class="qa-hero" aria-labelledby="qa-title">
           <div>
-            <p class="eyebrow">Applied AI / Hospitality operations</p>
-            <h1 id="qa-title">Hotel QA<br /><em>Copilot.</em></h1>
-            <p class="qa-intro">讓酒店標準查詢，<br class="wide-break" />從一句回答回到一頁證據。</p>
-            <p class="qa-lede">以本地模型檢索酒店標準，為回答保留可核對的原文與頁碼；資料未載明時，清楚說明無法回答。</p>
-            <a class="button button-primary" href="#demo">探索三個示例</a>
+            <p class="eyebrow" data-zh="AI 应用 / 酒店运营">Applied AI / Hospitality operations</p>
+            <h1 id="qa-title"><span class="translation" data-zh="酒店标准">Hotel QA</span><br /><em data-zh="问答助手">Copilot.</em></h1>
+            <p class="qa-intro"><span class="translation" data-zh="从一句回答，">Check each answer </span><br class="wide-break" /><span class="translation" data-zh="查到对应的酒店标准。">against the hotel standard.</span></p>
+            <p class="qa-lede" data-zh="本地模型检索酒店标准，为回答保留可核对的原文和页码。资料未载明时，提示交由人工核查。">A local model retrieves the relevant standard and cites the original PDF page. If the document leaves a question open, the assistant flags it for review.</p>
+            <a class="button button-primary" href="#demo" data-zh="探索三个示例">Explore three examples</a>
           </div>
-          <aside class="qa-hero-note" aria-label="展示範圍">
+          <aside class="qa-hero-note" aria-label="Demo scope" data-zh-aria-label="展示范围">
             <div class="qa-seal" aria-hidden="true">H<span>QA</span></div>
-            <p class="eyebrow">Evidence before a verdict</p>
-            <p class="qa-note-title">回答只是起點。<br />證據才是核對的入口。</p>
-            <p>為酒店營運與品質管理設計的 RAG 原型。這裡展示三次真實的本地模型錄製結果，所有來源均為自建的虛構標準。</p>
-            <div class="qa-note-tags"><span>本地模型預錄</span><span>自建合成資料</span><span>人工審核保留</span></div>
+            <p class="eyebrow" data-zh="核对依据">Evidence before a verdict</p>
+            <p class="qa-note-title"><span class="translation" data-zh="读完回答，">Read the answer.</span><br /><span class="translation" data-zh="回到原文核对。">Check the source.</span></p>
+            <p data-zh="我为酒店运营与质量管理设计了这款检索增强生成（RAG）原型。这里展示三次真实的本地模型录制结果，使用自建的虚构酒店标准。">I built a retrieval-augmented assistant for hotel operations and quality teams. These are three recorded local runs using a fictional hotel manual I wrote.</p>
+            <div class="qa-note-tags"><span data-zh="本地模型预录">Recorded locally</span><span data-zh="自建模拟资料">Synthetic data</span><span data-zh="人工审核">Human review</span></div>
           </aside>
         </section>
 
         <section id="demo" class="qa-demo-section" aria-labelledby="demo-title">
-          <div class="qa-section-heading"><div><p class="eyebrow">Interactive walkthrough</p><h2 id="demo-title">選一個問題，核對它的依據。</h2></div><p>切換示例，再點選頁碼引用。</p></div>
-          <p class="qa-mode-note"><strong>預錄展示</strong> 此頁重播本機 Qwen3.5-4B 的已保存結果，不即時呼叫模型，也不接受自由提問。Harbor Hotel 為虛構酒店，標準不代表任何真實酒店或評級機構。</p>
-          <div id="load-status" role="status">正在載入三個預錄示例…</div>
+          <div class="qa-section-heading"><div><p class="eyebrow" data-zh="互动演示">Interactive walkthrough</p><h2 id="demo-title" data-zh="选一个问题，核对它的依据。">Pick a question and check its source.</h2></div><p data-zh="切换示例，再点击页码引用。">Choose an example, then open a page citation.</p></div>
+          <p class="qa-mode-note"><strong data-zh="预录演示">Recorded demo</strong> <span class="translation" data-zh="此页重播本地 Qwen3.5-4B 的已保存结果，问题固定。Harbor Hotel 和演示标准均为虚构。">This page replays saved Qwen3.5-4B outputs. The questions are fixed. Harbor Hotel and its standards are fictional.</span></p>
+          <div id="load-status" role="status" data-zh="正在加载三个预录示例…">Loading three recordings…</div>
           <div id="demo-workspace" class="qa-workspace" hidden>
-            <aside class="qa-scenarios" aria-label="選擇示例">
-              <p class="qa-label">選擇情境</p>
+            <aside class="qa-scenarios" aria-label="Choose an example" data-zh-aria-label="选择示例">
+              <p class="qa-label" data-zh="选择场景">Scenarios</p>
               <div id="scenario-list" class="qa-scenario-list"></div>
-              <p class="qa-small qa-scenario-note">同一份 3 頁自建標準。<br />兩則有據回答，一則缺證拒答。</p>
+              <p class="qa-small qa-scenario-note"><span class="translation" data-zh="同一份三页的自建标准。">One three-page manual.</span><br /><span class="translation" data-zh="两则有据回答，一则缺乏依据的拒答。">Two answers and one case with insufficient evidence.</span></p>
             </aside>
             <section class="qa-answer-panel" aria-labelledby="question-title">
-              <p class="qa-label">你的問題</p>
+              <p class="qa-label" data-zh="你的问题">Your question</p>
               <h3 id="question-title"></h3>
-              <div class="qa-answer-heading"><span class="qa-label">本地模型回答 · 預錄</span><span id="answer-status" class="qa-status"></span></div>
+              <div class="qa-answer-heading"><span class="qa-label" data-zh="本地模型回答 · 预录">Recorded answer · translated</span><span id="answer-status" class="qa-status"></span></div>
               <div id="answer-content" aria-live="polite" aria-atomic="true"></div>
               <div id="answer-citations" class="qa-citations"></div>
               <p id="answer-review" class="qa-review-note"></p>
-              <details id="record-detail" class="qa-record"><summary>查看這次預錄的記錄</summary><dl id="record-meta"></dl><p class="qa-label">模型原始 JSON</p><pre id="raw-generation"></pre><p class="qa-small">耗時包含本機查詢翻譯、檢索與生成，僅為本次錄製觀察。檢索分數不是回答正確率。</p></details>
+              <details id="record-detail" class="qa-record"><summary data-zh="查看本次运行记录">View run details</summary><dl id="record-meta"></dl><p class="qa-label" data-zh="模型原始 JSON">Original model JSON</p><pre id="raw-generation"></pre><p class="qa-small" data-zh="耗时包含本地问题翻译、检索与生成。检索分数衡量文本相似度。">Timing includes local translation, retrieval and generation for this run. Retrieval scores measure similarity.</p></details>
             </section>
             <section class="qa-evidence-panel" aria-labelledby="evidence-title">
-              <div class="qa-evidence-heading"><div><p class="qa-label">來源核對</p><h3 id="evidence-title">自建酒店標準</h3></div><a id="open-pdf" class="qa-pdf-link" href="./assets/hotel-qa/harbor-demo-standard-v1.pdf" target="_blank" rel="noreferrer">開啟 PDF</a></div>
-              <div id="page-navigation" class="qa-page-navigation" aria-label="選擇 PDF 物理頁"></div>
+              <div class="qa-evidence-heading"><div><p class="qa-label" data-zh="来源核对">Source check</p><h3 id="evidence-title" data-zh="自建酒店标准">Hotel standards</h3></div><a id="open-pdf" class="qa-pdf-link" href="./assets/hotel-qa/harbor-demo-standard-v1.pdf" target="_blank" rel="noreferrer" data-zh="打开 PDF">Open PDF</a></div>
+              <div id="page-navigation" class="qa-page-navigation" aria-label="Choose a PDF page" data-zh-aria-label="选择 PDF 页码"></div>
               <p id="evidence-context" class="qa-small" aria-live="polite"></p>
-              <article class="qa-source-paper" aria-labelledby="source-title"><p class="qa-source-kicker">HARBOR HOTEL / DEMO STANDARD v1.0</p><h4 id="source-title"></h4><p id="source-code" class="qa-source-code"></p><p id="source-text" class="qa-source-text"></p><div class="qa-paper-footer"><span>原創虛構標準 · 僅供展示</span><span id="source-page"></span></div></article>
-              <p class="qa-small qa-page-note">此處為 PDF 逐頁擷取的正文；頁碼指 PDF 物理頁（從 1 開始）。標記範圍為該回答的原文引文。</p>
+              <article class="qa-source-paper" aria-labelledby="source-title"><p class="qa-source-kicker" data-zh="Harbor Hotel / 演示标准 v1.0">HARBOR HOTEL / DEMO STANDARD v1.0</p><h4 id="source-title"></h4><p id="source-code" class="qa-source-code"></p><p id="source-text" class="qa-source-text"></p><div class="qa-paper-footer"><span data-zh="自建虚构标准 · 仅供演示">Fictional demo standard</span><span id="source-page"></span></div></article>
+              <p class="qa-small qa-page-note" data-zh="下方保留 PDF 英文原文，页码从 1 开始。高亮标记为回答引用的原句。">The text comes directly from the PDF. Page numbers start at 1. Highlighting identifies the passage cited in the answer.</p>
             </section>
           </div>
-          <noscript><p>請啟用 JavaScript 以切換示例。你仍可<a href="./assets/hotel-qa/harbor-demo-standard-v1.pdf">閱讀自建標準 PDF</a>或<a href="./assets/hotel-qa/recordings.json">查看完整預錄記錄</a>。</p></noscript>
-          <div class="qa-downloads"><span>親自核對</span><a href="./assets/hotel-qa/harbor-demo-standard-v1.pdf" download>下載自建標準 PDF</a><a href="./assets/hotel-qa/recordings.json" download>下載三次預錄記錄</a></div>
+          <noscript><p><span class="translation" data-zh="请启用 JavaScript 切换示例。你仍可">Enable JavaScript to switch examples. You can still </span><a href="./assets/hotel-qa/harbor-demo-standard-v1.pdf" data-zh="阅读自建标准 PDF">read the PDF</a><span class="translation" data-zh="或"> or </span><a href="./assets/hotel-qa/recordings.json" data-zh="查看完整预录记录">view the recordings</a>.</p></noscript>
+          <div class="qa-downloads"><span data-zh="亲自核对">Check the files</span><a href="./assets/hotel-qa/harbor-demo-standard-v1.pdf" download data-zh="下载自建标准 PDF">Download standards PDF</a><a href="./assets/hotel-qa/recordings.json" download data-zh="下载三次预录记录">Download three recordings</a></div>
         </section>
 
         <section id="approach" class="qa-approach" aria-labelledby="approach-title">
-          <div><p class="eyebrow">From document to evidence</p><h2 id="approach-title">一條可回看的<br />回答路徑。</h2><p>針對「這條標準在哪裡？」的營運需求，把檢索、生成與證據核對串起來。</p></div>
-          <ol class="qa-process"><li><strong>保留來源</strong><p>自建 3 頁 PDF，每頁一條標準，保留文件指紋與物理頁碼。</p></li><li><strong>本地檢索</strong><p>中文問題由本地模型譯為英文，Nomic 生成向量，NumPy 以餘弦相似度選取候選內容。</p></li><li><strong>依據作答</strong><p>Qwen3.5-4B 只根據候選內容生成一條結論；資料不足時回傳拒答狀態。</p></li><li><strong>核對後再使用</strong><p>程式檢查原文引文與位置，頁面連回 PDF。回答是否被引文充分支持，仍需人工判斷。</p></li></ol>
+          <div><p class="eyebrow" data-zh="从文档到依据">From document to evidence</p><h2 id="approach-title"><span class="translation" data-zh="一条可以回看的">Trace an answer</span><br /><span class="translation" data-zh="回答路径">to the page.</span></h2><p data-zh="酒店员工需要快速找到对应条款。原型将检索、生成与原文核对串联起来。">Hotel staff need to find the original policy quickly. The prototype connects retrieval, generation and citation checks.</p></div>
+          <ol class="qa-process"><li><strong data-zh="保留来源">Keep the source</strong><p data-zh="我编写了三页 PDF，每页一条标准，保留文件指纹与原始页码。">I wrote a three-page PDF with one standard per page and stored the file fingerprint and page numbers.</p></li><li><strong data-zh="本地检索">Search locally</strong><p data-zh="本地模型把中文问题译为英文，Nomic 生成向量，NumPy 通过余弦相似度选出候选内容。">A local model translates each Chinese question into English. Nomic embeds the query and NumPy ranks passages by cosine similarity.</p></li><li><strong data-zh="依据原文作答">Use the passages</strong><p data-zh="Qwen3.5-4B 根据候选内容生成一条结论，资料不足时返回拒答状态。">Qwen3.5-4B generates one claim from the retrieved text or flags insufficient evidence.</p></li><li><strong data-zh="核对后使用">Review the citation</strong><p data-zh="程序检查引文与页码，点击链接即可回到 PDF。回答是否得到原文充分支持，由人工判断。">The program checks the exact quotation and page. A person reviews whether the text supports the answer.</p></li></ol>
         </section>
-        <section class="qa-boundaries" aria-labelledby="limits-title"><div><p class="eyebrow">Scope & limits</p><h2 id="limits-title">把能力與邊界一起展示。</h2></div><div><p><strong>這個 MVP 做到的事</strong><br />以獨立的合成資料完成本地檢索與生成錄製；展示答案、原文引文、頁碼，以及未載明金額的拒答。原型與此公開展示由我獨立實作。</p><p><strong>尚未證明的事</strong><br />三個選定示例不構成準確率評估，也不能證明其他問題都會正確拒答。原文匹配檢查不等於語義正確性驗證；此頁不自動判定合規、根因或責任。</p><p class="qa-small">展示使用獨立的合成資料錄製流程。這不代表正式資料庫、企業權限、部署或正式品質評估已完成。</p></div></section>
+        <section class="qa-boundaries" aria-labelledby="limits-title"><div><p class="eyebrow" data-zh="项目范围">Scope & limits</p><h2 id="limits-title" data-zh="演示涵盖哪些内容？">What the demo covers</h2></div><div><p><strong data-zh="原型实现">Working prototype</strong><br /><span class="translation" data-zh="我独立完成了原型和公开演示。录制内容涵盖本地检索、生成、原文与页码核对，以及缺少赔偿金额依据时的拒答。">I built the prototype and demo. The recordings show retrieval, answers with exact citations and a refusal to invent a compensation amount.</span></p><p><strong data-zh="评估范围">Evaluation</strong><br /><span class="translation" data-zh="三个示例用于说明流程。评估回答准确率与拒答质量还需要更多案例和人工审核。合规、根因及责任仍由工作人员判断。">These three examples illustrate the workflow. Assessing accuracy and refusal quality requires more cases and human review. Staff remain responsible for operational decisions.</span></p><p class="qa-small" data-zh="演示使用自建模拟资料，未接入企业正式数据库或权限系统，也未开展正式质量评估。">The demo uses synthetic material. Production databases, enterprise access controls and formal quality assessment fall outside its scope.</p></div></section>
       </main>
-      <footer><p>Carol · Data & Operations Portfolio</p><a href="./index.html#work">返回作品集</a></footer>
+      <footer><p data-zh="Carol · 数据与运营作品集">Carol · Data & Operations Portfolio</p><a href="./index.html#work" data-zh="返回作品集">Back to projects</a></footer>
     </div>
   </body>
 </html>

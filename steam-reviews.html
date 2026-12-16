@@ -3,144 +3,192 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Playtime and helpful votes on Steam | Carol</title>
-  <meta name="description" content="What 79,243 negative Steam reviews reveal about playtime, helpful votes and the complaints product teams might miss." />
-  <meta property="og:title" content="Do players with more hours get more helpful votes?" />
-  <meta property="og:description" content="Five findings from 44 paid games, with a proposed test for product teams and a short look at the model." />
+  <title data-zh="Steam 玩家负评与有用票数｜Carol">Playtime and helpful votes on Steam | Carol</title>
+  <meta name="description" content="What 79,243 negative Steam reviews reveal about playtime, helpful votes and the complaints product teams might miss." data-zh-content="从 79,243 条 Steam 负评分析游戏时长、获票差距和产品团队容易遗漏的反馈。" />
+  <meta property="og:title" content="Do players with more hours get more helpful votes?" data-zh-content="玩得久的玩家更容易获得有用票吗？" />
+  <meta property="og:description" content="Five findings from 44 paid games, with a proposed test for product teams and a short look at the model." data-zh-content="来自 44 款游戏的五项发现、选评试验方案与模型节选。" />
   <meta property="og:url" content="https://carolcz0616-creator.github.io/steam-reviews.html" />
   <meta property="og:type" content="article" />
   <link rel="canonical" href="https://carolcz0616-creator.github.io/steam-reviews.html" />
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="./styles.css" />
+    <script defer src="./language.js"></script>
   <link rel="stylesheet" href="./steam-reviews.css" />
 </head>
 <body id="top" class="steam-case">
   <div class="page-shell">
     <header class="site-header">
-      <a class="wordmark" href="./index.html" aria-label="Carol portfolio home">CAROL<span>.</span></a>
-      <nav aria-label="Case study navigation">
-        <a href="./index.html#steam">← Projects</a>
-        <a href="#figures">Findings</a>
+      <a class="wordmark" href="./index.html" aria-label="Carol portfolio home" data-zh-aria-label="Carol 作品集首页">CAROL<span>.</span></a>
+      <nav aria-label="Case study navigation" data-zh-aria-label="案例导航">
+        <a href="./index.html#steam" data-zh="← 作品">← Projects</a>
+        <a href="#figures" data-zh="分析发现">Findings</a>
         <a href="#method">Notebook</a>
       </nav>
+        <div class="languages" role="group" aria-label="Language / 语言" hidden><button type="button" lang="en" data-lang="en" aria-pressed="true">EN</button><button type="button" lang="zh-Hans" data-lang="zh" aria-pressed="false">中文</button></div>
     </header>
     <main class="study">
       <section class="summary" id="summary" aria-labelledby="question">
-        <p class="eyebrow">Executive summary</p>
-        <h1 id="question">Playtime and helpful votes on Steam</h1>
-        <p class="scope">In 79,243 negative reviews across 44 games, players with more hours tended to get more helpful votes. A vote-ranked list may miss problems that make new players quit.</p>
+        <p class="eyebrow" data-zh="核心发现">Executive summary</p>
+        <h1 id="question" data-zh="Steam 玩家负评与有用票数">Playtime and helpful votes on Steam</h1>
+        <p class="scope"><span class="translation" data-zh="我分析了 44 款游戏的 79,243 条负评。单款游戏一周收到至少 90 条负评时，游玩时长最短的三分之一玩家贡献的负评平均占">I analyzed 79,243 negative reviews across 44 games. In weeks with at least 90 negative reviews per game, players in the lowest playtime third accounted for an average of</span> <strong data-zh="33.1%，按有用票数取前 30 条后只占 29.0%">33.1% of reviews but only 29.0% of the top 30</strong><span class="translation" data-zh="。">.</span></p>
+        <div class="study-links"><a href="#design" data-zh="如何读取发评时长">How I measured playtime</a><a href="#weekly" data-zh="对比每周选评结果 ↓">Compare weekly lists ↓</a></div>
       </section>
       <section id="figures" aria-labelledby="findings">
-        <h2 class="sr-only" id="findings">Five findings</h2>
+        <h2 class="sr-only" id="findings" data-zh="五项发现">Five findings</h2>
         <article class="finding" id="playtime">
           <div class="finding-copy">
-            <p class="eyebrow"><span>01</span> Player experience</p>
-            <h3>Votes rise with playtime after an early dip</h3>
-            <p>For a 29-word review, the model predicted <strong>45% more helpful votes</strong> at 212.2 hours than at 17.8 hours. That’s 4.02 votes versus 2.77 on average.</p>
-            <p>I left out one game at a time. The increase ranged from 40.3% to 50.2% across all 44 checks. With no clear peak in the curve, I’d avoid a playtime cutoff for reading feedback.</p>
+            <p class="eyebrow"><span>01</span> <span class="translation" data-zh="玩家经验">Player experience</span></p>
+            <h3 data-zh="预期票数在早期略有下降，随后随时长上升">Votes rise with playtime after an early dip</h3>
+            <p><span class="translation" data-zh="固定评论长度为 29 词，玩了 212.2 小时的玩家比玩了 17.8 小时的玩家预计">For a 29-word review, the model predicted</span> <strong data-zh="多获 45% 的有用票">45% more helpful votes</strong><span class="translation" data-zh="，平均为 4.02 票和 2.77 票。"> at 212.2 hours than at 17.8 hours. That’s 4.02 votes versus 2.77 on average.</span></p>
+            <p data-zh="我每次剔除一款游戏，44 次估计的增幅都在 40.3% 至 50.2% 之间。曲线上没有稳定的峰值，筛选负评时我会保留各个时长段的反馈。">I left out one game at a time. The increase ranged from 40.3% to 50.2% across all 44 checks. With no clear peak in the curve, I’d avoid a playtime cutoff for reading feedback.</p>
           </div>
           <figure>
-            <a class="open-figure" href="./assets/steam/brief/playtime.png" aria-label="Enlarge chart 1, player experience">
-              <img width="1800" height="1116" src="./assets/steam/brief/playtime.png" alt="Expected votes dip early, then rise to 5.35 near 661 hours. The highlighted estimates for a 29-word review are 2.77 at 17.8 hours and 4.02 at 212.2 hours." fetchpriority="high" />
-              <span>Enlarge chart ↗</span>
+            <a class="open-figure" href="./assets/steam/brief/playtime.png" data-zh-href="./assets/steam/brief/zh/playtime.png" aria-label="Enlarge chart 1, player experience" data-zh-aria-label="放大图 1，玩家经验">
+              <img width="1800" height="1116" src="./assets/steam/brief/playtime.png" data-zh-src="./assets/steam/brief/zh/playtime.png" alt="Expected votes dip early, then rise to 5.35 near 661 hours. The highlighted estimates for a 29-word review are 2.77 at 17.8 hours and 4.02 at 212.2 hours." data-zh-alt="预期票数早期略有下降，随后升至约 661 小时时的 5.35 票。29 词的负评在 17.8 和 212.2 小时时分别为 2.77 和 4.02 票。" fetchpriority="high" />
+              <span data-zh="放大图表 ↗">Enlarge chart ↗</span>
             </a>
           </figure>
         </article>
+        <aside id="design" aria-labelledby="fields-title">
+          <div>
+            <p class="eyebrow" data-zh="研究设计">Study design</p>
+            <h3 id="fields-title" data-zh="1.7 小时，还是 247.4 小时？">1.7 hours or 247.4?</h3>
+            <p><span class="translation" data-zh="第一位玩家">The first player had logged</span> <strong data-zh="写下负评时只玩了 1.7 小时">1.7 hours when they posted</strong><span class="translation" data-zh="。若按后来的累计时长 247.4 小时分组，就会把早期反馈归入资深玩家的体验。">. Using their later total of 247.4 would turn an early complaint into feedback from a veteran.</span></p>
+            <p data-zh="我用发评时长与累计有用票数做比较。Steam 页面上的「有趣」票和奖章另计。">I paired hours at posting with helpful votes. Steam counts funny votes and awards separately.</p>
+          </div>
+          <figure>
+            <a class="open-figure fields" href="./assets/steam/brief/fields.png" data-zh-href="./assets/steam/brief/zh/fields.png" aria-label="Enlarge the two annotated Steam reviews" data-zh-aria-label="放大两条 Steam 负评的变量标注">
+              <img src="./assets/steam/brief/fields.png" data-zh-src="./assets/steam/brief/zh/fields.png" width="2436" height="1029" loading="lazy" alt="At posting, the two players had logged 1.7 and 0.7 hours. The reviews earned 111 and 65 helpful votes respectively." data-zh-alt="两位玩家发评时分别玩了 1.7 和 0.7 小时，获得 111 票和 65 票。" />
+              <span data-zh="放大标注图 ↗">Enlarge examples ↗</span>
+            </a>
+            <figcaption data-zh="图中两条《赛博朋克 2077》负评发表于 2022 年和 2020 年，用于说明 2026 年样本的取数方式。">Cyberpunk 2077 reviews from 2022 and 2020 illustrate the fields used for the 2026 sample.</figcaption>
+          </figure>
+        </aside>
         <article class="finding" id="moderation">
           <div class="finding-copy">
-            <p class="eyebrow"><span>02</span> Review length</p>
-            <h3>Short and long reviews follow a similar curve</h3>
-            <p>Longer reviews received more votes overall. Across the same two playtimes, the estimated increase was <strong>49% for short reviews</strong> and <strong>41% for long ones</strong>.</p>
-            <p>The gap is too uncertain to justify different playtime rules for short and long reviews.</p>
+            <p class="eyebrow"><span>02</span> <span class="translation" data-zh="评论长度">Review length</span></p>
+            <h3 data-zh="长评和短评的获票趋势相近">Short and long reviews follow a similar curve</h3>
+            <p><span class="translation" data-zh="长评整体获票更多。比较相同的两个时长，">Longer reviews received more votes overall. Across the same two playtimes, the estimated increase was</span> <strong data-zh="短评的预期票数高出 49%">49% for short reviews</strong> <span class="translation" data-zh="，">and</span> <strong data-zh="长评高出 41%">41% for long ones</strong><span class="translation" data-zh="。">.</span></p>
+            <p data-zh="两者差异未达统计显著（p = 0.576）。筛选时可以用同一套规则。一句「选完服务器就闪退」也能帮助团队定位问题。">The difference was statistically inconclusive (p = 0.576). I’d use one sampling rule for both. Even a short review can pinpoint a crash after server selection.</p>
             <fieldset class="length-control">
-              <legend>Compare the increase by word count</legend>
+              <legend data-zh="切换词数，比较预期增幅">Compare the increase by word count</legend>
               <input type="radio" id="length9" name="length" />
               <input type="radio" id="length29" name="length" checked />
               <input type="radio" id="length81" name="length" />
-              <div class="choices"><label for="length9">9 words</label><label for="length29">29 words</label><label for="length81">81 words</label></div>
+              <div class="choices"><label for="length9" data-zh="9 词">9 words</label><label for="length29" data-zh="29 词">29 words</label><label for="length81" data-zh="81 词">81 words</label></div>
               <div class="estimates" aria-live="polite" aria-atomic="true">
-                <p class="short"><strong>+49%</strong> <span>95% interval of +24% to +80%</span></p>
-                <p class="median"><strong>+45%</strong> <span>95% interval of +30% to +62%</span></p>
-                <p class="long"><strong>+41%</strong> <span>95% interval of +26% to +59%</span></p>
+                <p class="short"><strong>+49%</strong> <span data-zh="95% 置信区间为 +24% 至 +80%">95% interval of +24% to +80%</span></p>
+                <p class="median"><strong>+45%</strong> <span data-zh="95% 置信区间为 +30% 至 +62%">95% interval of +30% to +62%</span></p>
+                <p class="long"><strong>+41%</strong> <span data-zh="95% 置信区间为 +26% 至 +59%">95% interval of +26% to +59%</span></p>
               </div>
             </fieldset>
           </div>
           <figure>
-            <a class="open-figure" href="./assets/steam/brief/moderation.png" aria-label="Enlarge chart 2, review length">
-              <img width="1800" height="1116" src="./assets/steam/brief/moderation.png" alt="Expected votes are higher for longer reviews, with a similar overall playtime pattern at 9, 29 and 81 words. Shaded areas show 95% confidence intervals." loading="lazy" />
-              <span>Enlarge chart ↗</span>
+            <a class="open-figure" href="./assets/steam/brief/moderation.png" data-zh-href="./assets/steam/brief/zh/moderation.png" aria-label="Enlarge chart 2, review length" data-zh-aria-label="放大图 2，评论长度">
+              <img width="1800" height="1116" src="./assets/steam/brief/moderation.png" data-zh-src="./assets/steam/brief/zh/moderation.png" alt="Expected votes are higher for longer reviews, with a similar overall playtime pattern at 9, 29 and 81 words. Shaded areas show 95% confidence intervals." data-zh-alt="9、29 和 81 词下的时长趋势相似，长评的预期票数较高。阴影为 95% 置信区间。" loading="lazy" />
+              <span data-zh="放大图表 ↗">Enlarge chart ↗</span>
             </a>
           </figure>
         </article>
         <article class="finding" id="distributions">
           <div class="finding-copy">
-            <p class="eyebrow"><span>03</span> Sample coverage</p>
-            <h3>What counts as an experienced player?</h3>
-            <p>The middle half of reviews came from players with <strong>17.8 to 212.2 hours</strong> of play. Those two points anchor the comparison. The median review was 29 words long.</p>
-            <p>Twenty hours can cover a whole story in one game and just the opening stages in another. For a team managing many titles, I’d group players by playtime <strong>within each game</strong>.</p>
+            <p class="eyebrow"><span>03</span> <span class="translation" data-zh="样本分布">Sample coverage</span></p>
+            <h3 data-zh="玩多久才算老玩家？">What counts as an experienced player?</h3>
+            <p><span class="translation" data-zh="按发评时长排序，中间 50% 的评论对应">The middle half of reviews came from players with</span> <strong data-zh="17.8 至 212.2 小时">17.8 to 212.2 hours</strong> <span class="translation" data-zh="的游玩时长。我用这两个端点比较预期票数。评论长度中位数为 29 词。">of play. Those two points anchor the comparison. The median review was 29 words long.</span></p>
+            <p><span class="translation" data-zh="同样玩了 20 小时，有人已经通关，有人刚熟悉玩法。比较不同游戏时，我会">Twenty hours can cover a whole story in one game and just the opening stages in another. For a team managing many titles, I’d group players by playtime</span> <strong data-zh="在每款游戏内单独按时长分组">within each game</strong><span class="translation" data-zh="。">.</span></p>
           </div>
           <figure>
-            <a class="open-figure" href="./assets/steam/brief/distributions.png" aria-label="Enlarge chart 3, sample coverage">
-              <img width="1800" height="1116" src="./assets/steam/brief/distributions.png" alt="Half the reviews came from players with up to 74.9 hours of play. The median review length was 29 words." loading="lazy" />
-              <span>Enlarge chart ↗</span>
+            <a class="open-figure" href="./assets/steam/brief/distributions.png" data-zh-href="./assets/steam/brief/zh/distributions.png" aria-label="Enlarge chart 3, sample coverage" data-zh-aria-label="放大图 3，样本分布">
+              <img width="1800" height="1116" src="./assets/steam/brief/distributions.png" data-zh-src="./assets/steam/brief/zh/distributions.png" alt="Half the reviews came from players with up to 74.9 hours of play. The median review length was 29 words." data-zh-alt="发评时长的中位数为 74.9 小时，评论长度的中位数为 29 词。" loading="lazy" />
+              <span data-zh="放大图表 ↗">Enlarge chart ↗</span>
             </a>
           </figure>
         </article>
         <article class="finding" id="votes">
           <div class="finding-copy">
-            <p class="eyebrow"><span>04</span> Reader attention</p>
-            <h3>A top-voted list can miss early problems</h3>
-            <p>Just <strong>281 reviews earned 45.9% of all helpful votes</strong>. Another 28,896 received none. We don’t know how many people saw those reviews.</p>
-            <p>A player who quits after a crash on launch may have little playtime and few votes. I’d include some zero-vote reviews in every weekly sample to check what the rankings miss.</p>
+            <p class="eyebrow"><span>04</span> <span class="translation" data-zh="读者关注">Reader attention</span></p>
+            <h3 data-zh="只看高票负评，容易错过早期体验">A top-voted list can miss early problems</h3>
+            <p><span class="translation" data-zh="仅">Just</span> <strong data-zh="281 条负评就获得了 45.9% 的有用票">281 reviews earned 45.9% of all helpful votes</strong><span class="translation" data-zh="。另有 28,896 条负评一票未得，数据里没有每条评论的曝光次数。">. Another 28,896 received none. We don’t know how many people saw those reviews.</span></p>
+            <p data-zh="刚启动就遇到闪退的玩家，游戏时长可能很短，获票也少。每周抽样时我会保留零票负评，查找高票区遗漏的问题。">A player who quits after a crash on launch may have little playtime and few votes. I’d include some zero-vote reviews in every weekly sample to check what the rankings miss.</p>
           </div>
           <figure>
-            <a class="open-figure" href="./assets/steam/brief/votes.png" aria-label="Enlarge chart 4, reader attention">
-              <img width="1800" height="1116" src="./assets/steam/brief/votes.png" alt="36.5% of negative reviews received no helpful votes. Only 281 reviews received more than 100 each, accounting for 45.9% of all helpful votes." loading="lazy" />
-              <span>Enlarge chart ↗</span>
+            <a class="open-figure" href="./assets/steam/brief/votes.png" data-zh-href="./assets/steam/brief/zh/votes.png" aria-label="Enlarge chart 4, reader attention" data-zh-aria-label="放大图 4，有用票数分布">
+              <img width="1800" height="1116" src="./assets/steam/brief/votes.png" data-zh-src="./assets/steam/brief/zh/votes.png" alt="36.5% of negative reviews received no helpful votes. Only 281 reviews received more than 100 each, accounting for 45.9% of all helpful votes." data-zh-alt="36.5% 的负评获得零票。281 条各获超过 100 票的负评占全部有用票的 45.9%。" loading="lazy" />
+              <span data-zh="放大图表 ↗">Enlarge chart ↗</span>
             </a>
           </figure>
         </article>
         <article class="finding" id="refund">
           <div class="finding-copy">
-            <p class="eyebrow"><span>05</span> Refund adjustment</p>
-            <h3>Refunds barely change the estimate</h3>
-            <p>I reran the model on the same reviews without the refund terms. The estimated increase moved from <strong>45.1% to 45.6%</strong>.</p>
-            <p>I’d group complaints by the issue players describe and keep refund status as context. A recurring crash, for example, deserves attention across both groups.</p>
+            <p class="eyebrow"><span>05</span> <span class="translation" data-zh="退款状态">Refund adjustment</span></p>
+            <h3 data-zh="加入退款信息后，估计结果几乎不变">Refunds barely change the estimate</h3>
+            <p><span class="translation" data-zh="我对同一批负评去掉退款相关项，重新拟合模型。预期票数的增幅从">I reran the model on the same reviews without the refund terms. The estimated increase moved from</span> <strong data-zh="45.1% 变为 45.6%">45.1% to 45.6%</strong><span class="translation" data-zh="。">.</span></p>
+            <p data-zh="我会先按玩家描述的问题归类，再把退款状态作为背景信息。比如反复闪退，无论玩家是否退款，都值得排查。">I’d group complaints by the issue players describe and keep refund status as context. A recurring crash, for example, deserves attention across both groups.</p>
           </div>
           <figure>
-            <a class="open-figure" href="./assets/steam/brief/refund.png" aria-label="Enlarge chart 5, refund adjustment">
-              <img width="1800" height="1116" src="./assets/steam/brief/refund.png" alt="At 29 words the estimated vote ratio is 1.451 with refund terms and 1.456 without. Both models use 79,243 reviews." loading="lazy" />
-              <span>Enlarge chart ↗</span>
+            <a class="open-figure" href="./assets/steam/brief/refund.png" data-zh-href="./assets/steam/brief/zh/refund.png" aria-label="Enlarge chart 5, refund adjustment" data-zh-aria-label="放大图 5，退款调整">
+              <img width="1800" height="1116" src="./assets/steam/brief/refund.png" data-zh-src="./assets/steam/brief/zh/refund.png" alt="At 29 words the estimated vote ratio is 1.451 with refund terms and 1.456 without. Both models use 79,243 reviews." data-zh-alt="同一批 79,243 条负评中，29 词时的票数比在两种模型下分别为 1.451 和 1.456。" loading="lazy" />
+              <span data-zh="放大图表 ↗">Enlarge chart ↗</span>
             </a>
           </figure>
         </article>
+        <section id="weekly" aria-labelledby="weekly-title">
+          <p class="eyebrow" data-zh="每周如何选评">Weekly review selection</p>
+          <h2 id="weekly-title" data-zh="只读高票前 30 条，谁的反馈少了？">Who drops out of the top 30?</h2>
+          <p data-zh="在每款游戏内按发评时长将玩家分为三组。对同一款游戏、同一周发布的负评，比较全部评论与有用票数前 30 条的玩家构成。">For each game, I divided reviewers into thirds by playtime. I then compared everyone who posted a negative review that week with the 30 whose reviews received the most helpful votes.</p>
+          <div class="weekly-grid">
+            <div>
+              <label for="volume" data-zh="单款游戏每周收到的负评数">Negative reviews per game per week</label>
+              <select id="volume">
+                <option value="busy" data-zh="90 条及以上">90 or more</option>
+                <option value="medium">60–89</option>
+                <option value="light">31–59</option>
+                <option value="all" data-zh="全部超过 30 条的周次">All weeks with over 30</option>
+              </select>
+              <p id="week-count"></p>
+              <p id="week-insight"></p>
+            </div>
+            <table aria-live="polite">
+              <caption data-zh="平均负评占比">Average share of reviews</caption>
+              <thead><tr><th scope="col" data-zh="发评时长">Playtime</th><th scope="col" data-zh="全部负评">All reviews</th><th scope="col" data-zh="高票前 30">Top 30</th></tr></thead>
+              <tbody>
+                <tr><th scope="row" data-zh="最低三分之一">Lowest third</th><td>33.1%</td><td>29.0%</td></tr>
+                <tr><th scope="row" data-zh="最高三分之一">Highest third</th><td>34.1%</td><td>39.0%</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <details>
+            <summary data-zh="查看比较方法">How the comparison works</summary>
+            <p data-zh="32 款游戏共有 442 个完整的游戏周符合每周超过 30 条负评的条件，合计 65,816 条。每个游戏周等权。票数统计截至 2026 年 10 月 15 日。若第 30 位遇到同票，剩余名额按相同概率分配。表中列出时长最低和最高的两组，差值按未舍入的比例计算。">Each game-week counts equally. I used 65,816 reviews in 442 complete weeks across 32 games with more than 30 complaints in a week. Votes were counted on October 15, 2026. Ties at rank 30 share the remaining spots equally. The table shows the two outer groups. Average differences use unrounded shares.</p>
+          </details>
+        </section>
         <div id="pilot">
-          <p class="eyebrow">A test for product teams</p>
-          <h3>Which 30 reviews would you read?</h3>
-          <p>For each game, compare the 30 most-voted complaints with a second list drawn from the same week. Take ten at random from each third of the playtime distribution, keeping zero-vote reviews eligible.</p>
-          <p>Hide hours and votes from the readers. Count each problem once and record the time spent. <strong>Which list uncovers more distinct issues the team can investigate per hour?</strong></p>
+          <p class="eyebrow" data-zh="试行建议">Proposed pilot</p>
+          <h3 data-zh="哪种选评方法能让团队每小时发现更多可跟进的问题？">Which list helps a team find more issues per hour?</h3>
+          <p data-zh="从单周至少有 90 条负评的游戏开始。第一份清单按有用票数取前 30 条。第二份从当周短、中、长时长组各随机抽 10 条，零票评论也可入选。若某组不足 10 条，从剩余评论中随机补足。">Start when a game receives at least 90 complaints in a week. Compare the top 30 with a second list of ten randomly selected reviews from each playtime group. Include zero-vote reviews and fill any shortfall from the remaining pool.</p>
+          <p data-zh="隐藏时长和票数，请两名评审独立阅读。能说清故障现象、受影响环节和下一步核查方式的问题，去重后计数。连续几次更新都记录阅读时间。若两份清单的效率接近，再看分层清单独有的启动和教程问题有哪些值得排进下次修复。">Hide votes and hours from two reviewers. Count a problem once if they can identify the symptom, the affected step and a next check. Track reading time across several releases. If the rates are similar, check which launch or tutorial issues only the second list caught.</p>
         </div>
       </section>
       <section id="method" aria-labelledby="notebook">
-        <p class="eyebrow">Jupyter Notebook · Selected excerpt</p>
-        <h2 id="notebook">Where the 45% comes from</h2>
+        <p class="eyebrow" data-zh="Jupyter Notebook · 方法节选">Jupyter Notebook · Selected excerpt</p>
+        <h2 id="notebook" data-zh="45% 是怎么算出来的？">Where the 45% comes from</h2>
         <div class="method-grid">
           <div>
-            <h3>Model formula</h3>
-            <p>Helpful votes are counts. Most reviews have very few, while a small number have thousands. I used a negative binomial regression in R to account for that spread.</p>
-            <div class="equation" aria-label="Log expected votes equals a game by month intercept, the playtime curve, review length and its interaction with that curve, refund terms and controls.">
-              <span>log μᵢ = α<sub>game, month</sub> + f(xᵢ) + β Lᵢ</span>
+            <h3 data-zh="模型公式">Model formula</h3>
+            <p data-zh="大部分负评只有寥寥几票，少数却获得数千票。为刻画这种计数数据的离散程度，我在 R 中使用了负二项回归。">Helpful votes are counts. Most reviews have very few, while a small number have thousands. I used a negative binomial regression in R to account for that spread.</p>
+            <div class="equation" aria-label="Log expected votes equals a game by month intercept, the playtime curve, review length and its interaction with that curve, refund terms and controls." data-zh-aria-label="预期票数的对数由游戏与月份固定效应、时长曲线、评论长度及交互项、退款项和控制变量组成。">
+              <span>log μᵢ = α<sub data-zh="游戏，月份">game, month</sub> + f(xᵢ) + β Lᵢ</span>
               <span>+ Lᵢ g(xᵢ) + γ Rᵢ + δ Rᵢ Lᵢ</span>
-              <span>+ θ<sup>T</sup> Zᵢ</span>
+              <span>+ λ<sup>T</sup> Zᵢ</span>
             </div>
-            <p class="definitions"><b>μ</b> is expected votes. <b>x</b> is log(1 + hours at posting), <b>L</b> is centered log(1 + words) and <b>R</b> records a refund. The two natural splines let the curve bend and vary with length.</p>
-            <p class="definitions"><b>α</b> compares reviews within the same game and month. <b>Z</b> covers review age, author review count, Steam Deck use and edits. I clustered standard errors by game.</p>
+            <p class="definitions"><b>μ</b> <span class="translation" data-zh="表示预期票数。">is expected votes.</span> <b>x</b> <span class="translation" data-zh="为 log(1 + 发评时长)，">is log(1 + hours at posting),</span> <b>L</b> <span class="translation" data-zh="为中心化的 log(1 + 词数)，">is centered log(1 + words) and</span> <b>R</b> <span class="translation" data-zh="记录退款状态。自然样条允许曲线弯曲，并随评论长度变化。">records a refund. The two natural splines let the curve bend and vary with length.</span></p>
+            <p class="definitions"><b>α</b> <span class="translation" data-zh="用于比较同一游戏在同月发布的评论。">compares reviews within the same game and month.</span> <b>Z</b> <span class="translation" data-zh="包括评论上线天数、作者历史评论数、Steam Deck 使用和编辑状态。标准误按游戏聚类。">covers review age, author review count, Steam Deck use and edits. I clustered standard errors by game.</span></p>
           </div>
           <div>
-            <h3>From a model estimate to a percentage</h3>
-            <p>I compared 212.2 hours with 17.8 hours for a 29-word review. The model gave a difference of 0.37234 on the log scale. This Python cell converts it into the change in expected votes.</p>
+            <h3 data-zh="从模型估计值到百分比">From a model estimate to a percentage</h3>
+            <p data-zh="对同样为 29 词的负评，比较 212.2 小时和 17.8 小时。模型给出的对数差为 0.37234。下方用 Python 换算预期有用票数的增幅。">I compared 212.2 hours with 17.8 hours for a 29-word review. The model gave a difference of 0.37234 on the log scale. This Python cell converts it into the change in expected votes.</p>
             <div class="cell">
-              <div class="cell-label">Python · Adapted excerpt, rounded inputs</div>
+              <div class="cell-label" data-zh="Python · 节选，输入值已四舍五入">Python · Adapted excerpt, rounded inputs</div>
               <pre><code><span>from</span> math <span>import</span> exp
 
 log_change = 0.37234
@@ -154,40 +202,72 @@ high = exp(log_change + margin)
 print(f"{ratio - 1:.1%}")
 print(f"{low - 1:.1%} to {high - 1:.1%}")</code></pre>
               <div class="cell-output">
-                <div class="cell-label">Output · Increase and 95% interval</div>
-                <samp>45.1%<br />29.6% to 62.4%</samp>
+                <div class="cell-label" data-zh="输出 · 增幅与 95% 置信区间">Output · Increase and 95% interval</div>
+                <samp>45.1%<br /><span class="translation" data-zh="29.6% 至 62.4%">29.6% to 62.4%</span></samp>
               </div>
             </div>
           </div>
         </div>
-        <p class="caveat">I used English reviews of 44 paid games posted from January to June 2026 and counted helpful votes on 15 October 2026. The curves average over the observed mix of non-refunded reviews. We don’t know how often people saw each review. The estimates describe an association and cannot establish that playing longer causes more votes.</p>
+        <p class="caveat" data-zh="样本为 44 款付费游戏在 2026 年 1 至 6 月收到的英文负评，累计票数统计截至 10 月 15 日。曲线按未退款样本的实际特征计算平均预测值。票数同时受曝光机会和读者选择影响，模型控制了评论上线天数。">I used English reviews of 44 paid games posted from January to June 2026 and counted helpful votes on 15 October 2026. The curves average over the observed mix of non-refunded reviews. Helpful votes reflect both visibility and readers’ choices. The model adjusts for time since posting.</p>
       </section>
-      <aside class="credit"><strong>My contribution</strong><p>Our University of Macau MKTG7033 Group 39 project studied refunds and review length. I used the shared data and model to study playtime, checked the results across games and designed the proposed test. The test has not been run.</p></aside>
+      <aside class="credit"><strong data-zh="我的贡献">My contribution</strong><p data-zh="澳门大学 MKTG7033 第 39 组的研究探讨退款状态与评论长度。我使用小组数据和模型，分析游玩时长、检验不同游戏下的结果，并比较每周的选评清单。分层抽样方案有待试行。">Our University of Macau MKTG7033 Group 39 project studied refunds and review length. I used the shared data and model to study playtime, checked the results across games and compared weekly lists. The proposed pilot is the next step.</p></aside>
     </main>
-    <footer><a href="./index.html#steam">← Back to projects</a><a href="#top">Back to summary ↑</a></footer>
+    <footer><a href="./index.html#steam" data-zh="← 返回作品集">← Back to projects</a><a href="#top" data-zh="回到摘要 ↑">Back to summary ↑</a></footer>
   </div>
   <dialog id="viewer" aria-labelledby="viewer-title">
-    <div class="viewer-bar"><strong id="viewer-title">Chart</strong><button id="zoom" type="button" aria-pressed="false">Zoom in</button><button id="close" type="button">Close</button></div>
+    <div class="viewer-bar"><strong id="viewer-title" data-zh="图表">Chart</strong><button id="zoom" type="button" aria-pressed="false" data-zh="放大">Zoom in</button><button id="close" type="button" data-zh="关闭">Close</button></div>
     <div class="viewport" tabindex="0"><img alt="" /></div>
   </dialog>
   <script>
+    const chinese = () => document.documentElement.lang === 'zh-Hans';
+    // Equal-weight game-week means. Counts, low share (all/top), high share (all/top).
+    const cohorts = {
+      busy:   [16, 154, 51754, 33.1, 29.0, 34.1, 39.0],
+      medium: [19,  69,  5011, 35.8, 35.2, 32.6, 33.7],
+      light:  [26, 219,  9051, 33.1, 32.5, 33.1, 33.6],
+      all:    [32, 442, 65816, 33.5, 31.7, 33.4, 35.5],
+    };
+    const volume = document.getElementById('volume');
+    function showWeek() {
+      const [games, weeks, reviews, ...shares] = cohorts[volume.value];
+      const count = reviews.toLocaleString('en-US');
+      const zh = chinese();
+      document.getElementById('week-count').textContent = zh
+        ? `${games} 款游戏 · ${weeks} 个游戏周 · ${count} 条负评`
+        : `${games} games · ${weeks} game-weeks · ${count} reviews`;
+      const insights = {
+        busy: zh ? '与按当周玩家构成抽样相比，每读 30 条高票负评，平均少读到约 1.2 条短时长玩家的反馈。'
+          : 'For every 30 reviews read, the team sees about 1.2 fewer low-playtime complaints than the weekly mix would suggest.',
+        all: zh ? '汇总所有符合条件的游戏周，短时长组在高票清单中的占比平均低了 1.8 个百分点。'
+          : 'Across eligible weeks, the lowest playtime group loses 1.8 percentage points of representation on average.'
+      };
+      document.getElementById('week-insight').textContent = insights[volume.value] ||
+        (zh ? '在这个负评量区间，短时长组的占比变化不到 1 个百分点。' : 'In this volume range, the low-playtime share changes by less than one percentage point.');
+      document.querySelectorAll('#weekly td').forEach((el, i) => { el.textContent = shares[i].toFixed(1) + '%'; });
+    }
+    volume.addEventListener('change', showWeek);
+    document.addEventListener('portfolio-language', showWeek);
+    showWeek();
     const viewer = document.getElementById('viewer');
     const image = viewer.querySelector('img');
     const viewport = viewer.querySelector('.viewport');
     const zoom = document.getElementById('zoom');
     function setZoom(on) {
       viewport.classList.toggle('zoomed', on);
-      zoom.textContent = on ? 'Fit chart' : 'Zoom in';
+      zoom.textContent = on ? (chinese() ? '还原' : 'Fit chart') : (chinese() ? '放大' : 'Zoom in');
       zoom.setAttribute('aria-pressed', String(on));
       viewport.scrollTo(0, 0);
     }
     if (viewer.showModal) {
-      document.querySelectorAll('.open-figure').forEach((link, index) => {
+      document.querySelectorAll('.open-figure').forEach(link => {
         link.addEventListener('click', event => {
           event.preventDefault();
           image.src = link.href;
           image.alt = link.querySelector('img').alt;
-          document.getElementById('viewer-title').textContent = 'Chart ' + (index + 1) + ' of 5';
+          const n = link.classList.contains('fields') ? 0 : [...document.querySelectorAll('.finding .open-figure')].indexOf(link) + 1;
+          document.getElementById('viewer-title').textContent = n
+            ? (chinese() ? '图 ' + n + ' / 5' : 'Chart ' + n + ' of 5')
+            : (chinese() ? '变量标注' : 'Review fields');
           viewer.showModal();
           setZoom(false);
         });

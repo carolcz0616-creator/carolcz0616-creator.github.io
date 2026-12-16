@@ -3,56 +3,58 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Carol's portfolio of data analytics, dashboards, and AI-assisted creative projects." />
+    <meta name="description" content="Carol's portfolio of data analytics, dashboards, and AI-assisted creative projects." data-zh-content="Carol 的数据分析、商业智能与 AI 创作作品集。" />
     <meta name="theme-color" content="#f4f0e8" />
-    <meta property="og:title" content="Carol | Data & Operations Portfolio" />
-    <meta property="og:description" content="Dashboards, data projects, and practical AI-assisted work." />
+    <meta property="og:title" content="Carol | Data & Operations Portfolio" data-zh-content="Carol｜数据与运营作品集" />
+    <meta property="og:description" content="Dashboards, data projects, and practical AI-assisted work." data-zh-content="数据分析、交互式仪表板与 AI 辅助创作。" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://carolcz0616-creator.github.io/" />
-    <title>Carol | Data & Operations Portfolio</title>
+    <title data-zh="Carol｜数据与运营作品集">Carol | Data & Operations Portfolio</title>
     <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="./styles.css" />
+    <script defer src="./language.js"></script>
     <link rel="stylesheet" href="./hotel-qa.css" />
     <link rel="stylesheet" href="./steam-reviews.css" />
   </head>
   <body class="portfolio" id="top">
     <div class="page-shell">
-      <header class="site-header" aria-label="Primary navigation">
-        <a class="wordmark" href="#top" aria-label="Carol portfolio home">CAROL<span>.</span></a>
+      <header class="site-header" aria-label="Primary navigation" data-zh-aria-label="主导航">
+        <a class="wordmark" href="#top" aria-label="Carol portfolio home" data-zh-aria-label="Carol 作品集首页">CAROL<span>.</span></a>
         <nav>
-          <a href="#work">Work</a>
-          <a href="#about">About</a>
+          <a href="#work" data-zh="作品">Work</a>
+          <a href="#about" data-zh="关于我">About</a>
           <a href="https://github.com/carolcz0616-creator" target="_blank" rel="noreferrer">GitHub ↗</a>
         </nav>
+        <div class="languages" role="group" aria-label="Language / 语言" hidden><button type="button" lang="en" data-lang="en" aria-pressed="true">EN</button><button type="button" lang="zh-Hans" data-lang="zh" aria-pressed="false">中文</button></div>
       </header>
 
       <main>
         <section id="work" class="work-section" aria-labelledby="work-title">
           <div class="work-heading">
-            <h1 id="work-title">Selected work</h1>
-            <nav aria-label="Jump to a project">
-              <a href="#steam">Steam reviews</a>
-              <a href="#macau">Macau BI</a>
-              <a href="#film">Short film</a>
-              <a href="#hotel">Hotel QA</a>
+            <h1 id="work-title" data-zh="精选作品">Selected work</h1>
+            <nav aria-label="Jump to a project" data-zh-aria-label="跳转至项目">
+              <a href="#steam" data-zh="Steam 负评">Steam reviews</a>
+              <a href="#macau" data-zh="澳门商业分析">Macau BI</a>
+              <a href="#film" data-zh="短片">Short film</a>
+              <a href="#hotel" data-zh="酒店问答">Hotel QA</a>
             </nav>
           </div>
 
           <article id="steam" class="project-card">
             <div class="project-visual steam-preview" aria-hidden="true">
-              <div class="visual-topline"><span>Expected helpful votes</span><span>29 words</span></div>
+              <div class="visual-topline"><span data-zh="预期有用票数">Expected helpful votes</span><span data-zh="29 词">29 words</span></div>
               <div class="steam-preview-figure">
                 <img src="./assets/steam/brief/preview.png" width="1250" height="736" alt="" fetchpriority="high" />
-                <small>Hours played at posting · log scale</small>
+                <small data-zh="发评时的游戏时长（小时，对数刻度）">Hours played at posting · log scale</small>
               </div>
             </div>
             <div class="project-copy">
-              <div class="project-meta"><span>Product analytics</span><span>R · Python · Jupyter</span></div>
-              <h2>Playtime and helpful votes on Steam</h2>
-              <p>I analyzed 79,243 negative reviews across 44 games. For a 29-word review, the model predicted <strong>45% more helpful votes</strong> at 212 hours of play than at 18.</p>
+              <div class="project-meta"><span data-zh="产品分析">Product analytics</span><span>R · Python · Jupyter</span></div>
+              <h2 data-zh="Steam 玩家负评与有用票数">Playtime and helpful votes on Steam</h2>
+              <p><span class="translation" data-zh="我分析了 44 款游戏的 79,243 条负评。同样写了 29 词，玩了 212.2 小时的玩家比玩了 17.8 小时的玩家预计">I analyzed 79,243 negative reviews across 44 games. For a 29-word review, the model predicted</span> <strong data-zh="多获 45% 的有用票">45% more helpful votes</strong><span class="translation" data-zh="。每周只读高票前 30 条，谁的反馈容易被漏掉？"> at 212.2 hours of play than at 17.8. Whose feedback gets left out of the top 30?</span></p>
               <div class="project-links">
-                <a class="button button-primary" href="./steam-reviews.html">Explore the analysis</a>
-                <a class="text-link" href="./steam-reviews.html#method">Notebook excerpt →</a>
+                <a class="button button-primary" href="./steam-reviews.html" data-zh="查看分析">Explore the analysis</a>
+                <a class="text-link" href="./steam-reviews.html#method" data-zh="Notebook 节选 →">Notebook excerpt →</a>
               </div>
             </div>
           </article>
@@ -60,12 +62,12 @@
           <article id="macau" class="project-card">
             <div class="project-visual" aria-hidden="true">
               <div class="visual-topline">
-                <span>Macau IR Market BI</span>
-                <span class="live-dot">Live</span>
+                <span data-zh="澳门综合度假村市场">Macau IR Market BI</span>
+                <span class="live-dot" data-zh="在线">Live</span>
               </div>
               <div class="visual-kpis">
-                <div><small>Coverage</small><strong>2015–2026</strong></div>
-                <div><small>Sources</small><strong>DSEC + DICJ</strong></div>
+                <div><small data-zh="覆盖年份">Coverage</small><strong>2015–2026</strong></div>
+                <div><small data-zh="数据来源">Sources</small><strong>DSEC + DICJ</strong></div>
               </div>
               <div class="visual-chart">
                 <span style="--bar: 42%"></span>
@@ -79,23 +81,23 @@
 
             <div class="project-copy">
               <div class="project-meta">
-                <span>Featured dashboard</span>
+                <span data-zh="商业智能仪表板">Featured dashboard</span>
                 <span>Python · SQL · DuckDB · JavaScript</span>
               </div>
-              <h2>Macau Integrated Resort Market BI</h2>
-              <p>
+              <h2 data-zh="澳门综合度假村市场分析">Macau Integrated Resort Market BI</h2>
+              <p data-zh="结合公开数据，分析澳门访客量恢复、酒店需求、博彩市场和会展活动。">
                 A public-data portfolio project examining visitor recovery, hotel demand,
                 gaming-market context, MICE activity, and the limits of descriptive evidence.
               </p>
               <ul class="project-points">
-                <li>Official public data with documented definitions and limitations</li>
-                <li>Reproducible raw-to-mart-to-dashboard workflow</li>
-                <li>Interactive dashboard plus a detailed project case study</li>
+                <li data-zh="核对官方数据来源、指标定义和统计范围">Official public data with documented definitions and limitations</li>
+                <li data-zh="从原始数据到分析数据集，再到仪表板，全程可复现">Reproducible raw-to-mart-to-dashboard workflow</li>
+                <li data-zh="通过交互式仪表板和项目案例查看结果">Interactive dashboard plus a detailed project case study</li>
               </ul>
               <div class="project-links">
-                <a class="button button-primary" href="https://carolcz0616-creator.github.io/macau-ir-bi-portfolio/">Open live dashboard</a>
-                <a class="text-link" href="https://carolcz0616-creator.github.io/macau-ir-bi-portfolio/case-study.html">Read case study →</a>
-                <a class="text-link" href="https://github.com/carolcz0616-creator/macau-ir-bi-portfolio" target="_blank" rel="noreferrer">Source →</a>
+                <a class="button button-primary" href="https://carolcz0616-creator.github.io/macau-ir-bi-portfolio/" data-zh="打开在线仪表板">Open live dashboard</a>
+                <a class="text-link" href="https://carolcz0616-creator.github.io/macau-ir-bi-portfolio/case-study.html" data-zh="阅读案例 →">Read case study →</a>
+                <a class="text-link" href="https://github.com/carolcz0616-creator/macau-ir-bi-portfolio" target="_blank" rel="noreferrer" data-zh="源代码 →">Source →</a>
               </div>
             </div>
           </article>
@@ -104,68 +106,68 @@
             <div class="project-visual project-visual-image">
               <img
                 src="./assets/aigc-prove-you-are-human.jpg"
-                alt="Still from the AI short film Prove You Are Human, showing two characters in a futuristic corridor"
+                alt="Still from the AI short film Prove You Are Human, showing two characters in a futuristic corridor" data-zh-alt="AI 短片《请证明你是人》中，两个角色在未来走廊里对峙"
               />
               <div class="visual-topline visual-overlay">
-                <span>Hangzhou AIGC workshop</span>
-                <span class="live-dot">2:18 film</span>
+                <span data-zh="杭州 AIGC 工作坊">Hangzhou AIGC workshop</span>
+                <span class="live-dot" data-zh="短片 · 2 分 18 秒">2:18 film</span>
               </div>
             </div>
 
             <div class="project-copy">
               <div class="project-meta">
-                <span>Team short-film project</span>
-                <span>Script · Visual assets · Storyboards · AI video</span>
+                <span data-zh="团队短片">Team short-film project</span>
+                <span data-zh="剧本 · 视觉资产 · 分镜 · AI 视频">Script · Visual assets · Storyboards · AI video</span>
               </div>
               <h2>《请证明你是人》<br /><span class="project-subtitle">Prove You Are Human</span></h2>
-              <p>
+              <p data-zh="在杭州为期四周的 AIGC 课程中，我们制作了这部 2 分 18 秒的心理科幻短片。我负责剧本、视觉设计、分镜、提示词和图像视频素材生成，队友完成剪辑与配音。">
                 A 2-minute-18-second AI-assisted psychological sci-fi short created during a
                 four-week AIGC programme in Hangzhou. I developed the story, visual system,
                 storyboards, prompts, and generated assets; teammates handled editing and voiceover.
               </p>
               <ul class="project-points">
-                <li>Story and script translated into a reusable character-and-scene asset system</li>
-                <li>Shot-level storyboards and prompt specifications for visual continuity</li>
-                <li>Iterative image and video generation with an explicit collaboration boundary</li>
+                <li data-zh="把剧本转化为可重复使用的角色和场景参考图">Story and script translated into a reusable character-and-scene asset system</li>
+                <li data-zh="逐镜头设计分镜和提示词，保持人物与场景连贯">Shot-level storyboards and prompt specifications for visual continuity</li>
+                <li data-zh="反复生成并筛选素材，交给队友完成后期">Iterative image and video generation with an explicit collaboration boundary</li>
               </ul>
               <div class="project-links">
-                <a class="button button-primary" href="./hangzhou-aigc.html">Read project story</a>
-                <a class="text-link" href="https://weixin.qq.com/sph/APlXYwOJ3y" target="_blank" rel="noreferrer">Watch published film →</a>
+                <a class="button button-primary" href="./hangzhou-aigc.html" data-zh="查看创作过程">Read project story</a>
+                <a class="text-link" href="https://weixin.qq.com/sph/APlXYwOJ3y" target="_blank" rel="noreferrer" data-zh="观看成片 →">Watch published film →</a>
               </div>
             </div>
           </article>
           <article id="hotel" class="project-card">
             <div class="project-visual qa-card-visual" aria-hidden="true">
-              <div class="visual-topline"><span>Hotel QA Copilot</span><span>Recorded demo</span></div>
-              <div class="qa-card-paper"><p>HARBOR HOTEL / DEMO STANDARD</p><strong>A useful answer.<br />A traceable source.</strong><span>PDF page 2 · Source excerpt</span></div>
-              <p>Local RAG · Page citations · Evidence-aware refusal</p>
+              <div class="visual-topline"><span data-zh="酒店标准问答助手">Hotel QA Copilot</span><span data-zh="预录演示">Recorded demo</span></div>
+              <div class="qa-card-paper"><p data-zh="Harbor Hotel / 演示标准">HARBOR HOTEL / DEMO STANDARD</p><strong><span class="translation" data-zh="每个回答，">A useful answer.</span><br /><span class="translation" data-zh="都能回到原文核对。">A traceable source.</span></strong><span data-zh="PDF 第 2 页 · 原文摘录">PDF page 2 · Source excerpt</span></div>
+              <p data-zh="本地检索增强生成 · 页码引用 · 资料不足时拒答">Local RAG · Page citations · Evidence-aware refusal</p>
             </div>
             <div class="project-copy">
-              <div class="project-meta"><span>Applied AI prototype</span><span>Python · Local LLM · RAG</span></div>
-              <h2>Hotel QA Copilot</h2>
-              <p>A hotel standards lookup prototype connecting local model answers to exact source excerpts and PDF pages. Explore three prerecorded examples using original, fictional hotel standards.</p>
+              <div class="project-meta"><span data-zh="AI 应用原型">Applied AI prototype</span><span data-zh="Python · 本地大模型 · RAG">Python · Local LLM · RAG</span></div>
+              <h2 data-zh="酒店标准问答助手">Hotel QA Copilot</h2>
+              <p data-zh="从酒店标准中检索答案，直接跳到 PDF 原文核对。三个预录案例采用虚构的酒店标准，展示本地模型如何作答。">A hotel standards lookup prototype connecting local model answers to exact source excerpts and PDF pages. Explore three prerecorded examples using original, fictional hotel standards.</p>
               <ul class="project-points">
-                <li>Real local Qwen3.5-4B recordings with evidence you can inspect</li>
-                <li>Clickable page citations and a missing-information refusal</li>
-                <li>Synthetic content, explicit limits, and human review retained</li>
+                <li data-zh="使用本地 Qwen3.5-4B 的真实录制结果">Real local Qwen3.5-4B recordings with evidence you can inspect</li>
+                <li data-zh="点击页码核对原文，查看资料不足时的拒答示例">Clickable page citations and a missing-information refusal</li>
+                <li data-zh="使用自建模拟资料，保留人工审核环节">Synthetic content, explicit limits, and human review retained</li>
               </ul>
-              <div class="project-links"><a class="button button-primary" href="./hotel-qa.html">Explore interactive demo</a></div>
+              <div class="project-links"><a class="button button-primary" href="./hotel-qa.html" data-zh="体验互动演示">Explore interactive demo</a></div>
             </div>
           </article>
         </section>
 
         <section id="about" class="about-section" aria-labelledby="about-title">
           <div>
-            <p class="eyebrow">About</p>
-            <h2 id="about-title">A portfolio designed to keep growing.</h2>
+            <p class="eyebrow" data-zh="关于我">About</p>
+            <h2 id="about-title" data-zh="我的项目与研究方向">A portfolio designed to keep growing.</h2>
           </div>
           <div class="about-copy">
-            <p>
+            <p data-zh="我关注数据如何帮助团队理解客户反馈、安排运营工作。我做过数据清洗、仪表板开发、统计分析和 AI 辅助创作。">
               I am building experience across data preparation, dashboard development,
               analytical storytelling, and AI-assisted creative workflows. I value clear
               definitions, traceable evidence, and honest limits.
             </p>
-            <p>
+            <p data-zh="这个页面会持续更新。简历和二维码里的链接始终指向这里。">
               This first version intentionally stays simple. Future updates will add more
               projects without changing the address used in my résumé or its QR code.
             </p>
@@ -174,7 +176,7 @@
       </main>
 
       <footer>
-        <p>Carol · Data & Operations Portfolio</p>
+        <p data-zh="Carol · 数据与运营作品集">Carol · Data & Operations Portfolio</p>
         <a href="https://github.com/carolcz0616-creator" target="_blank" rel="noreferrer">github.com/carolcz0616-creator ↗</a>
       </footer>
     </div>

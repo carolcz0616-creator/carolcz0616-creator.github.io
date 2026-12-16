@@ -389,7 +389,7 @@ footer p { margin-bottom: 0; }
   font-weight: 800;
 }
 
-.play-badge span {
+.play-badge span:first-child {
   width: 30px;
   height: 30px;
   display: inline-flex;
@@ -594,4 +594,53 @@ footer p { margin-bottom: 0; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .button, .video-poster img { transition: none; }
+}
+
+/* Portfolio language selection */
+.site-header nav { margin-left: auto; }
+.languages:not([hidden]) {
+  display: inline-flex;
+  flex: none;
+  padding: 3px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  border-radius: 100px;
+}
+.site-header .languages { margin-left: clamp(16px, 2.4vw, 34px); }
+.languages button {
+  min-height: 32px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 100px;
+  background: none;
+  color: var(--green-dark);
+  font: 650 .82rem/1 system-ui, sans-serif;
+  cursor: pointer;
+}
+.languages button[aria-pressed=true] { background: var(--green-dark); color: white; }
+.languages button:hover:not([aria-pressed=true]) { background: #e2eee8; }
+.languages button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.hero-copy .languages { margin-bottom: 20px; }
+.translation { display: contents; }
+html[lang=zh-Hans] body { font-family: system-ui, "Microsoft YaHei", "PingFang SC", sans-serif; line-height: 1.75; }
+html[lang=zh-Hans] :is(h1,h2,h3,.qa-hero h1,.study h1,.study h2,.study h3) {
+  font-family: "Songti SC", "Noto Serif CJK SC", "Microsoft YaHei", sans-serif;
+  letter-spacing: -.015em;
+  line-height: 1.26;
+  font-weight: 650;
+}
+html[lang=zh-Hans] .qa-hero h1 { font-size: clamp(2.6rem, 5vw, 4.5rem); }
+html[lang=zh-Hans] .project-card h2 { font-size: clamp(1.7rem, 3.2vw, 2.9rem); }
+html[lang=zh-Hans] .eyebrow { letter-spacing: .075em; }
+@media (max-width: 580px) {
+  .site-header { flex-wrap: wrap; padding: 8px 0; gap: 6px; }
+  .site-header .languages { margin-left: 4px; }
+  .languages button { min-height: 32px; padding: 0 8px; font-size: .75rem; }
+  .site-header .wordmark { font-size: .9rem; }
+  .site-header nav, :is(.portfolio,.steam-case) .site-header nav { font-size: .8rem; gap: 10px; }
+}
+@media (max-width: 420px) {
+  .site-header nav { order: 2; width: 100%; justify-content: space-between; }
+  .site-header nav a { padding-block: 4px; }
+  .site-header nav a:nth-child(2), .qa-page .site-header nav a:nth-child(2) { display: inline; }
 }

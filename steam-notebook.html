@@ -7,7 +7,7 @@
   <title>Steam analysis · Notebook excerpt | Carol</title>
   <script>
     const section = { '#figures': '#figures', '#decision': '#pilot' }[location.hash] || '#method';
-    location.replace('./steam-reviews.html' + section);
+    location.replace('./steam-reviews.html' + location.search + section);
   </script>
   <noscript><meta http-equiv="refresh" content="0; url=./steam-reviews.html#method" /></noscript>
 </head>
