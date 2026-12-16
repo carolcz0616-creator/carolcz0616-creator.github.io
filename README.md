@@ -11,6 +11,8 @@
 
 `steam-reviews.html` 展示个人延伸分析。按 9、29、81 词切换对比，图中阴影为预期平均票数的逐点 95% 置信区间。仅使用汇总预测值，无评论原文或个人资料。使用 Python 3 运行 `python scripts/render-steam-charts.py <汇总结果目录>/curves.csv` 可更新四张图。模型更新时需同步核对首页及案例页的数字。
 
+[Steam 分析 Notebook](https://carolcz0616-creator.github.io/steam-notebook.html) 直接展示 Python 代码和已执行输出，附个人延伸分析的 R 代码。下载版及 5 组 3000 × 1770 PNG 和 SVG 在 `assets/steam/notebook/`。第一格可独立核算主对比，完整拟合需要原小组的数据及基准脚本。
+
 ## Hotel QA Copilot 展示
 
 使用自建虚构 Harbor Hotel 的三页标准，不包含真实酒店标准、公司数据或私有索引。页面仅加载静态预录结果，不连接模型，不接收自由提问。两则有据回答、一则未载明补偿金额的拒答；点击引用可核对 PDF 物理页和摘录。

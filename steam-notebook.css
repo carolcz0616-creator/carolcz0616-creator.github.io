@@ -1,0 +1,52 @@
+main { width: min(920px,100%); margin: 0 auto; padding: 46px 0 80px; }
+.toolbar, .actions, .file { display: flex; gap: 20px; align-items: center; }
+.toolbar { flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+.toolbar .eyebrow { margin: 0; }
+main a, summary { color: var(--green-dark); font-weight: 650; text-underline-offset: 3px; }
+.actions { flex-wrap: wrap; gap: 8px 22px; margin-bottom: 2rem; font-size: .95rem; }
+.actions button { background: none; border: 0; padding: 0; color: var(--green); text-decoration: underline; text-underline-offset: 3px; font: inherit; font-weight: 650; cursor: pointer; }
+main p, main li { font-size: 1.07rem; line-height: 1.72; max-width: 81ch; }
+main li+li { margin-top: .55rem; }
+main .context { font-size: .97rem; color: var(--muted); margin: 1.2rem 0 .75rem; }
+main h1 { font-size: clamp(2.6rem,5vw,4.55rem); line-height: 1.04; text-wrap: balance; }
+main h1 em { color: var(--green); font-size: .79em; }
+main h2 { margin: 54px 0 22px; padding-top: 28px; border-top: 1px solid var(--line); font-size: clamp(2rem,4vw,3.25rem); max-width: 100%; }
+main h3 { font: 720 1.3rem/1.35 system-ui,sans-serif; letter-spacing: -.02em; margin: 36px 0 16px; }
+main pre, code { font-family: Consolas, "Liberation Mono", monospace; font-size: .9rem; line-height: 1.6; }
+.input { margin: 26px 0 15px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+summary { padding: 13px 16px; cursor: pointer; }
+summary span { color: var(--green); font-size: .74rem; letter-spacing: .075em; text-transform: uppercase; margin-right: 6px; }
+.highlight { border-top: 1px solid var(--line); max-height: 28rem; padding: 18px; margin: 0; overflow: auto; background: #f8faf8; tab-size: 4; }
+.highlight .c1, .highlight .c { color: #506c60; font-style: italic; }
+.highlight .s1, .highlight .s2, .highlight .s, .highlight .se, .highlight .sa { color: #9c3813; }
+.highlight .k, .highlight .kn, .highlight .kc, .highlight .kd, .highlight .nb { color: #125848; font-weight: bold; }
+.highlight .nf, .highlight .mi, .highlight .mf, .highlight .m { color: #2852a1; }
+.outputs { margin: 0 0 28px; }
+.outputs::before { content: "Output"; font-size: .75rem; text-transform: uppercase; letter-spacing: .11em; color: var(--muted); font-weight: bold; }
+.result { overflow-wrap: anywhere; white-space: pre-wrap; padding-left: 14px; border-left: 3px solid var(--green); }
+.scroll { margin: 12px 0 18px; overflow: auto; }
+table { border-collapse: collapse; font-size: .91rem; font-variant-numeric: tabular-nums; background: var(--card); min-width: 100%; }
+th,td { padding: 9px 12px; text-align: left; border-bottom: 1px solid var(--line); }
+thead { background: var(--green-dark); color: #fff; }
+.dataframe th, .dataframe td { white-space: nowrap; text-align: right; }
+.dataframe tr > :first-child { text-align: left; }
+tbody tr:nth-child(even) { background: #f1f5f1; }
+figure { margin: 12px 0 32px; }
+figure img { display: block; width: 100%; height: auto; }
+figcaption { padding: 10px 0; font-size: .9rem; color: var(--muted); }
+figcaption a { margin-left: 12px; }
+.file { border-top: 1px solid var(--line); padding: 14px 0; }
+.file a:first-child { flex: 1; }
+.file a:not(:first-child) { white-space: nowrap; }
+:focus-visible { outline: 3px solid #b84411; outline-offset: -3px; }
+@media(max-width:580px){
+  main { padding-top: 28px; }
+  main p,main li { font-size: 1rem; }
+  main h1 { font-size: 2.32rem; }
+  .actions,.file,figcaption { font-size: .83rem; gap: 12px; }
+  summary { padding: 12px; font-size: .92rem; }
+  .highlight { padding: 12px; max-height: 22rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+  main pre,code { font-size: .8rem; }
+  table { font-size: .84rem; }
+  th,td { padding: 8px; }
+}

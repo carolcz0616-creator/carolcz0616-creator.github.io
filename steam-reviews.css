@@ -97,3 +97,9 @@
   .steam-preview { padding: 22px 16px; }
   .steam-preview-figure span { font-size: .82rem; }
 }
+
+.steam-reading { margin-top: 22px; gap: 12px 20px; }
+.steam-reading .text-link { color: var(--green); }
+@media (max-width: 580px) {
+  .steam-reading { flex-direction: row; align-items: center; justify-content: space-between; }
+}
