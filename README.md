@@ -9,7 +9,7 @@
 
 ## 双语显示
 
-首页、Steam、杭州短片、Hotel QA 和 404 页面提供 EN / 中文切换。首次访问默认使用英文，之后记住访客的选择。分享链接可用 [中文](https://carolcz0616-creator.github.io/?lang=zh) 或 [English](https://carolcz0616-creator.github.io/?lang=en) 指定显示语言。Hotel QA 引用保留原文。澳门 BI 仪表板由独立仓库维护。
+首页、Steam、杭州短片、Hotel QA 和 404 页面提供 EN / 中文切换。首次访问默认使用英文，之后记住访客的选择。分享链接可用 [中文](https://carolcz0616-creator.github.io/?lang=zh) 或 [English](https://carolcz0616-creator.github.io/?lang=en) 指定显示语言。Hotel QA 引用保留原文。澳门 BI 仪表板和案例页由独立仓库维护，沿用同一语言选择，已打开的同源标签页也会同步。
 
 ## Steam 负评分析
 
