@@ -14,7 +14,7 @@
   <link rel="stylesheet" href="./styles.css" />
   <link rel="stylesheet" href="./steam-reviews.css" />
 </head>
-<body id="top">
+<body id="top" class="steam-case">
   <div class="page-shell">
     <header class="site-header">
       <a class="wordmark" href="./index.html" aria-label="Carol portfolio home">CAROL<span>.</span></a>
@@ -26,31 +26,18 @@
     </header>
     <main class="study">
       <section class="summary" id="summary" aria-labelledby="question">
-        <div>
-          <p class="eyebrow">Executive Summary</p>
-          <h1 id="question">Do players with more hours get more helpful votes?</h1>
-          <p class="scope">I analyzed <strong>79,243 negative Steam reviews</strong> across 44 paid games. Players with more hours generally received more helpful votes. The model showed no clear peak.</p>
-          <p class="recommend">I’d sample feedback from both new and experienced players. Sorting by votes alone may hide problems that make players quit early.</p>
-          <a class="text-link" href="#figures">Explore five findings ↓</a>
-        </div>
-        <div class="summary-result">
-          <p class="eyebrow">At the median review length · 29 words</p>
-          <strong>+45%</strong>
-          <p>in expected helpful votes at <b>212.2 hours</b> of play compared with <b>17.8 hours</b></p>
-          <div class="summary-detail">2.77 to 4.02 expected votes<br />95% confidence interval for the increase<br /><b>+30% to +62%</b></div>
-        </div>
+        <p class="eyebrow">Executive summary</p>
+        <h1 id="question">Playtime and helpful votes on Steam</h1>
+        <p class="scope">In 79,243 negative reviews across 44 games, players with more hours tended to get more helpful votes. A vote-ranked list may miss problems that make new players quit.</p>
       </section>
       <section id="figures" aria-labelledby="findings">
-        <div class="chapter">
-          <h2 id="findings">Five findings</h2>
-          <p>English reviews posted January–June 2026<br />Helpful votes counted on 15 October 2026</p>
-        </div>
+        <h2 class="sr-only" id="findings">Five findings</h2>
         <article class="finding" id="playtime">
           <div class="finding-copy">
             <p class="eyebrow"><span>01</span> Player experience</p>
             <h3>Votes rise with playtime after an early dip</h3>
-            <p>At 29 words, expected votes rose from <strong>2.77 to 4.02</strong> between 17.8 and 212.2 hours. I left out one game at a time. Across all 44 checks, the increase ranged from 40.3% to 50.2%.</p>
-            <p>I found no clear peak. I’d avoid setting a playtime cutoff for which reviews a product team reads.</p>
+            <p>For a 29-word review, the model predicted <strong>45% more helpful votes</strong> at 212.2 hours than at 17.8 hours. That’s 4.02 votes versus 2.77 on average.</p>
+            <p>I left out one game at a time. The increase ranged from 40.3% to 50.2% across all 44 checks. With no clear peak in the curve, I’d avoid a playtime cutoff for reading feedback.</p>
           </div>
           <figure>
             <a class="open-figure" href="./assets/steam/brief/playtime.png" aria-label="Enlarge chart 1, player experience">
@@ -173,7 +160,7 @@ print(f"{low - 1:.1%} to {high - 1:.1%}")</code></pre>
             </div>
           </div>
         </div>
-        <p class="caveat">The curves average over the observed mix of non-refunded reviews. We don’t know how often people saw each review. The estimates describe an association and cannot establish that playing longer causes more votes.</p>
+        <p class="caveat">I used English reviews of 44 paid games posted from January to June 2026 and counted helpful votes on 15 October 2026. The curves average over the observed mix of non-refunded reviews. We don’t know how often people saw each review. The estimates describe an association and cannot establish that playing longer causes more votes.</p>
       </section>
       <aside class="credit"><strong>My contribution</strong><p>Our University of Macau MKTG7033 Group 39 project studied refunds and review length. I used the shared data and model to study playtime, checked the results across games and designed the proposed test. The test has not been run.</p></aside>
     </main>
