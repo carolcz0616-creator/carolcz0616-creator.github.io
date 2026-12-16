@@ -6,3 +6,9 @@ Thumbs.db
 .env.*
 node_modules/
 
+# Keep analysis sources outside the public site
+/steam*.ipynb
+/assets/steam/notebook/
+/assets/steam/**/*.ipynb
+/assets/steam/**/*.R
+/assets/steam/**/*.csv

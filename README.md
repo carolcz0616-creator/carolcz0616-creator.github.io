@@ -9,9 +9,7 @@
 
 ## Steam 负评分析
 
-`steam-reviews.html` 展示个人延伸分析。按 9、29、81 词切换对比，图中阴影为预期平均票数的逐点 95% 置信区间。仅使用汇总预测值，无评论原文或个人资料。使用 Python 3 运行 `python scripts/render-steam-charts.py <汇总结果目录>/curves.csv` 可更新四张图。模型更新时需同步核对首页及案例页的数字。
-
-[Steam 分析 Notebook](https://carolcz0616-creator.github.io/steam-notebook.html) 直接展示 Python 代码和已执行输出，附个人延伸分析的 R 代码。下载版及 5 组 3000 × 1770 PNG 和 SVG 在 `assets/steam/notebook/`。第一格可独立核算主对比，完整拟合需要原小组的数据及基准脚本。
+[分析摘要](https://carolcz0616-creator.github.io/steam-reviews.html)介绍个人延伸分析。[五张图表](https://carolcz0616-creator.github.io/steam-reviews.html#figures)支持放大，可切换 9、29、81 词的估计值。[Notebook 节选](https://carolcz0616-creator.github.io/steam-reviews.html#method)仅展示模型公式和百分比换算。更新结果时请同步检查首页、图表、正文与计算示例。只发布带出处的 PNG 和汇总结果。
 
 ## Hotel QA Copilot 展示
 
