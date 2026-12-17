@@ -119,14 +119,15 @@ body:has(#viewer[open]) { overflow: hidden; }
 }
 @media(prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
-.study-links, .notebook-heading, .study-jumps {
+.study-actions, .notebook-heading, .study-jumps {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 14px 24px;
 }
-.study-links { margin-top: 16px; }
+.study-actions { margin-top: 16px; }
 .notebook-heading { justify-content: space-between; }
+.button.notebook-download { color: #fff; }
 .notebook-download {
   gap: 12px;
   padding: 10px 21px;
@@ -135,7 +136,7 @@ body:has(#viewer[open]) { overflow: hidden; }
 }
 .notebook-download svg { flex: none; }
 .notebook-download strong { display: block; font-weight: 700; }
-.notebook-download small { display: block; color: #ceebe1; font-size: .77rem; font-weight: 500; }
+.notebook-download small { display: block; color: inherit; font-size: .77rem; font-weight: 500; }
 .notebook-download:focus-visible { outline: 3px solid #c45118; outline-offset: 4px; }
 .study-jumps a, #weekly summary { color: var(--green); font-size: .9rem; font-weight: 650; text-underline-offset: 4px; }
 #design {
