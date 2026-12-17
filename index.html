@@ -11,7 +11,7 @@
     <meta property="og:url" content="https://carolcz0616-creator.github.io/" />
     <title data-zh="Carol｜数据与运营作品集">Carol | Data & Operations Portfolio</title>
     <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./styles.css?v=films2" />
     <script defer src="./language.js"></script>
     <link rel="stylesheet" href="./hotel-qa.css" />
     <link rel="stylesheet" href="./steam-reviews.css" />
@@ -35,8 +35,8 @@
             <nav aria-label="Jump to a project" data-zh-aria-label="跳转至项目">
               <a href="#steam" data-zh="Steam 负评">Steam reviews</a>
               <a href="#macau" data-zh="澳门商业分析">Macau BI</a>
-              <a href="#film" data-zh="短片">Short film</a>
               <a href="#hotel" data-zh="酒店问答">Hotel QA</a>
+              <a href="#film" data-zh="AIGC 短片">AIGC films</a>
             </nav>
           </div>
 
@@ -102,6 +102,25 @@
             </div>
           </article>
 
+          <article id="hotel" class="project-card">
+            <div class="project-visual qa-card-visual" aria-hidden="true">
+              <div class="visual-topline"><span data-zh="酒店标准问答助手">Hotel QA Copilot</span><span data-zh="预录演示">Recorded demo</span></div>
+              <div class="qa-card-paper"><p data-zh="Harbor Hotel / 演示标准">HARBOR HOTEL / DEMO STANDARD</p><strong><span class="translation" data-zh="每个回答，">A useful answer.</span><br /><span class="translation" data-zh="都能回到原文核对。">A traceable source.</span></strong><span data-zh="PDF 第 2 页 · 原文摘录">PDF page 2 · Source excerpt</span></div>
+              <p data-zh="本地检索增强生成 · 页码引用 · 资料不足时拒答">Local RAG · Page citations · Evidence-aware refusal</p>
+            </div>
+            <div class="project-copy">
+              <div class="project-meta"><span data-zh="AI 应用原型">Applied AI prototype</span><span data-zh="Python · 本地大模型 · RAG">Python · Local LLM · RAG</span></div>
+              <h2 data-zh="酒店标准问答助手">Hotel QA Copilot</h2>
+              <p data-zh="从酒店标准中检索答案，直接跳到 PDF 原文核对。三个预录案例采用虚构的酒店标准，展示本地模型如何作答。">A hotel standards lookup prototype connecting local model answers to exact source excerpts and PDF pages. Explore three prerecorded examples using original, fictional hotel standards.</p>
+              <ul class="project-points">
+                <li data-zh="使用本地 Qwen3.5-4B 的真实录制结果">Real local Qwen3.5-4B recordings with evidence you can inspect</li>
+                <li data-zh="点击页码核对原文，查看资料不足时的拒答示例">Clickable page citations and a missing-information refusal</li>
+                <li data-zh="使用自建模拟资料，保留人工审核环节">Synthetic content, explicit limits, and human review retained</li>
+              </ul>
+              <div class="project-links"><a class="button button-primary" href="./hotel-qa.html" data-zh="体验互动演示">Explore interactive demo</a></div>
+            </div>
+          </article>
+
           <article id="film" class="project-card">
             <div class="project-visual project-visual-image">
               <img src="./assets/yesterday.jpg" alt="Yesterday’s Pawnshop" data-zh-alt="《昨日當舖》剧照" />
@@ -121,24 +140,6 @@
               <div class="project-links">
                 <a class="button button-primary" href="./hangzhou-aigc.html" data-zh="观看短片与创作过程">Explore both films</a>
               </div>
-            </div>
-          </article>
-          <article id="hotel" class="project-card">
-            <div class="project-visual qa-card-visual" aria-hidden="true">
-              <div class="visual-topline"><span data-zh="酒店标准问答助手">Hotel QA Copilot</span><span data-zh="预录演示">Recorded demo</span></div>
-              <div class="qa-card-paper"><p data-zh="Harbor Hotel / 演示标准">HARBOR HOTEL / DEMO STANDARD</p><strong><span class="translation" data-zh="每个回答，">A useful answer.</span><br /><span class="translation" data-zh="都能回到原文核对。">A traceable source.</span></strong><span data-zh="PDF 第 2 页 · 原文摘录">PDF page 2 · Source excerpt</span></div>
-              <p data-zh="本地检索增强生成 · 页码引用 · 资料不足时拒答">Local RAG · Page citations · Evidence-aware refusal</p>
-            </div>
-            <div class="project-copy">
-              <div class="project-meta"><span data-zh="AI 应用原型">Applied AI prototype</span><span data-zh="Python · 本地大模型 · RAG">Python · Local LLM · RAG</span></div>
-              <h2 data-zh="酒店标准问答助手">Hotel QA Copilot</h2>
-              <p data-zh="从酒店标准中检索答案，直接跳到 PDF 原文核对。三个预录案例采用虚构的酒店标准，展示本地模型如何作答。">A hotel standards lookup prototype connecting local model answers to exact source excerpts and PDF pages. Explore three prerecorded examples using original, fictional hotel standards.</p>
-              <ul class="project-points">
-                <li data-zh="使用本地 Qwen3.5-4B 的真实录制结果">Real local Qwen3.5-4B recordings with evidence you can inspect</li>
-                <li data-zh="点击页码核对原文，查看资料不足时的拒答示例">Clickable page citations and a missing-information refusal</li>
-                <li data-zh="使用自建模拟资料，保留人工审核环节">Synthetic content, explicit limits, and human review retained</li>
-              </ul>
-              <div class="project-links"><a class="button button-primary" href="./hotel-qa.html" data-zh="体验互动演示">Explore interactive demo</a></div>
             </div>
           </article>
         </section>
