@@ -31,7 +31,21 @@
         <p class="eyebrow" data-zh="核心发现">Executive summary</p>
         <h1 id="question" data-zh="Steam 玩家负评与有用票数">Playtime and helpful votes on Steam</h1>
         <p class="scope"><span class="translation" data-zh="我分析了 44 款游戏的 79,243 条负评。单款游戏一周收到至少 90 条负评时，游玩时长最短的三分之一玩家贡献的负评平均占">I analyzed 79,243 negative reviews across 44 games. In weeks with at least 90 negative reviews per game, players in the lowest playtime third accounted for an average of</span> <strong data-zh="33.1%，按有用票数取前 30 条后只占 29.0%">33.1% of reviews but only 29.0% of the top 30</strong><span class="translation" data-zh="。">.</span></p>
-        <div class="study-links"><a href="#design" data-zh="如何读取发评时长">How I measured playtime</a><a href="#weekly" data-zh="对比每周选评结果 ↓">Compare weekly lists ↓</a></div>
+        <div class="study-links">
+          <a class="button button-primary notebook-download" href="assets/steam/steam_review_analysis_zh.html" download="steam_review_analysis_zh.html" hreflang="zh-Hans">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/>
+            </svg>
+            <span>
+              <strong data-zh="下载完整 Jupyter Notebook">Download full Jupyter Notebook</strong>
+              <small data-zh="HTML · 中文版 · 2.8 MB">HTML · Chinese · 2.8 MB</small>
+            </span>
+          </a>
+          <div class="study-jumps">
+            <a href="#design" data-zh="如何读取发评时长">How I measured playtime</a>
+            <a href="#weekly" data-zh="对比每周选评结果 ↓">Compare weekly lists ↓</a>
+          </div>
+        </div>
       </section>
       <section id="figures" aria-labelledby="findings">
         <h2 class="sr-only" id="findings" data-zh="五项发现">Five findings</h2>
@@ -171,7 +185,18 @@
       </section>
       <section id="method" aria-labelledby="notebook">
         <p class="eyebrow" data-zh="Jupyter Notebook · 方法节选">Jupyter Notebook · Selected excerpt</p>
-        <h2 id="notebook" data-zh="45% 是怎么算出来的？">Where the 45% comes from</h2>
+        <div class="notebook-heading">
+          <h2 id="notebook" data-zh="45% 是怎么算出来的？">Where the 45% comes from</h2>
+          <a class="button button-primary notebook-download" href="assets/steam/steam_review_analysis_zh.html" download="steam_review_analysis_zh.html" hreflang="zh-Hans">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/>
+            </svg>
+            <span>
+              <strong data-zh="下载完整 Jupyter Notebook">Download full Jupyter Notebook</strong>
+              <small data-zh="HTML · 中文版 · 2.8 MB">HTML · Chinese · 2.8 MB</small>
+            </span>
+          </a>
+        </div>
         <div class="method-grid">
           <div>
             <h3 data-zh="模型公式">Model formula</h3>

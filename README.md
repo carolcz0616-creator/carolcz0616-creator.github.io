@@ -13,7 +13,7 @@
 
 ## Steam 负评分析
 
-[分析摘要](https://carolcz0616-creator.github.io/steam-reviews.html)介绍 44 款游戏的 79,243 条负评。[变量标注图](https://carolcz0616-creator.github.io/steam-reviews.html?lang=zh#design)说明发评时长与有用票数的取值。[每周选评](https://carolcz0616-creator.github.io/steam-reviews.html?lang=zh#weekly)可按负评量比较高票前 30 条与全量负评的玩家构成。[五张图表](https://carolcz0616-creator.github.io/steam-reviews.html#figures)支持放大，可切换 9、29、81 词的估计值。[Notebook 节选](https://carolcz0616-creator.github.io/steam-reviews.html#method)仅展示模型公式和百分比换算。更新结果时请同步检查首页、图表、正文与计算示例。只发布带出处的 PNG 和汇总结果。
+[分析摘要](https://carolcz0616-creator.github.io/steam-reviews.html)介绍 44 款游戏的 79,243 条负评。[变量标注图](https://carolcz0616-creator.github.io/steam-reviews.html?lang=zh#design)说明发评时长与有用票数的取值。[每周选评](https://carolcz0616-creator.github.io/steam-reviews.html?lang=zh#weekly)可按负评量比较高票前 30 条与全量负评的玩家构成。[五张图表](https://carolcz0616-creator.github.io/steam-reviews.html#figures)支持放大，可切换 9、29、81 词的估计值。[Notebook 节选](https://carolcz0616-creator.github.io/steam-reviews.html#method)仅展示模型公式和百分比换算。更新结果时请同步检查首页、图表、正文与计算示例。首屏和方法节选提供同一份[中文版完整 Jupyter Notebook HTML](https://carolcz0616-creator.github.io/assets/steam/steam_review_analysis_zh.html)，内含代码和运行结果。下载文件保留原始字节，更新时同步核对两处文件大小。原始数据与可编辑的 .ipynb 文件保留在本地。
 
 ## Hotel QA Copilot 展示
 
